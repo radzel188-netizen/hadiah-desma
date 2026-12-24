@@ -221,31 +221,37 @@ const CUSTOM_TRACK_MEDIA = {
   "blue": {
     url: encodeURI("musik/yung kai - blue (official music video) (1).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/blue.mp3",
+    posterUrl: "assets/video-posters/blue.jpg",
     isVideo: true
   },
   "anti-hero": {
     url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/anti-hero.mp3",
+    posterUrl: "assets/video-posters/anti-hero.jpg",
     isVideo: true
   },
   "dimas-m": {
     url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/dimas-m.mp3",
+    posterUrl: "assets/video-posters/dimas-m.jpg",
     isVideo: true
   },
   "aku-milikmu": {
     url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/aku-milikmu.mp3",
+    posterUrl: "assets/video-posters/aku-milikmu.jpg",
     isVideo: true
   },
   "bersamamu": {
     url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/bersamamu.mp3",
+    posterUrl: "assets/video-posters/bersamamu.jpg",
     isVideo: true
   },
   "vierra": {
     url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/vierra.mp3",
+    posterUrl: "assets/video-posters/vierra.jpg",
     isVideo: true
   }
 };
@@ -569,6 +575,7 @@ renderPlaylist();
       if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
       musicVideoPlayer.muted = hasSeparateAudio;
       musicVideoPlayer.controls = !hasSeparateAudio;
+      musicVideoPlayer.poster = custom.posterUrl;
       musicVideoPlayer.classList.remove("hidden");
       if (musicVideoPlayer.src !== custom.url) {
         musicVideoPlayer.src = custom.url;
