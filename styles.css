@@ -2631,3 +2631,15 @@ body[data-theme="soft-green"] {
     max-width: 90%;
   }
 }
+
+
+/* Dynamic sticky offset so snacks-message-banner NEVER hides behind navbar */
+.snacks-message-banner {
+  top: calc(var(--topbar-h, 110px) + 18px) !important;
+}
+
+@media (max-width: 768px) {
+  .snacks-message-banner {
+    top: calc(var(--topbar-h, 165px) + 16px) !important;
+  }
+}

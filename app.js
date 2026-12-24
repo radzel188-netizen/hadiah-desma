@@ -162,11 +162,11 @@ const MEDIA_ITEMS = [
   { type: "photo", driveId: "1_z8Kxv35TaeJ8zxxsjKK904BqQsvUe46", src: "https://drive.google.com/thumbnail?id=1_z8Kxv35TaeJ8zxxsjKK904BqQsvUe46&sz=w1600" },
   { type: "photo", driveId: "1-nYOkU7YqK2cm8PWgfLWQtvpM_Tw7zoA", src: "https://drive.google.com/thumbnail?id=1-nYOkU7YqK2cm8PWgfLWQtvpM_Tw7zoA&sz=w1600" },
   { type: "photo", driveId: "1bBwem7D8tlp5857MaEGjYsaFvlN_QWWb", src: "https://drive.google.com/thumbnail?id=1bBwem7D8tlp5857MaEGjYsaFvlN_QWWb&sz=w1600" },
-  { type: "video", driveId: "11fVKktxTG-29dI1MYp2KRpxqPcQoJWt8", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.46.54.mp4", src: "https://drive.google.com/uc?export=download&id=11fVKktxTG-29dI1MYp2KRpxqPcQoJWt8", caption: "Video momen indah abangg & adeek emaa 🎬" },
-  { type: "video", driveId: "1hZE5x4txT4ZHyFBCLfCyiio1Pp1t90op", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.46.55.mp4", src: "https://drive.google.com/uc?export=download&id=1hZE5x4txT4ZHyFBCLfCyiio1Pp1t90op", caption: "Momen gemas bersama sayangg 💫" },
+  { type: "video", driveId: "11fVKktxTG-29dI1MYp2KRpxqPcQoJWt8", localSrc: "assets/momen-videos/momen-1.mp4", src: "assets/momen-videos/momen-1.mp4", caption: "Video momen indah abangg & adeek emaa 🎬" },
+  { type: "video", driveId: "1hZE5x4txT4ZHyFBCLfCyiio1Pp1t90op", localSrc: "assets/momen-videos/momen-2.mp4", src: "assets/momen-videos/momen-2.mp4", caption: "Momen gemas bersama sayangg 💫" },
   { type: "photo", driveId: "1vY4TmClmd-33WCfE4OvwoinumPD9-EUk", src: "https://drive.google.com/thumbnail?id=1vY4TmClmd-33WCfE4OvwoinumPD9-EUk&sz=w1600" },
-  { type: "video", driveId: "1-rgQtNrxiVlaprhtwBapZ_aZhYfmVZGC", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.46.57.mp4", src: "https://drive.google.com/uc?export=download&id=1-rgQtNrxiVlaprhtwBapZ_aZhYfmVZGC", caption: "Cerita manis yang abangg simpan 🎥" },
-  { type: "video", driveId: "1WdXAQHeQyZiwyyEaGzonqD0qTNFCLN49", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.47.00.mp4", src: "https://drive.google.com/uc?export=download&id=1WdXAQHeQyZiwyyEaGzonqD0qTNFCLN49", caption: "Kenangan spesial untuk adeek emaa ✨" },
+  { type: "video", driveId: "1-rgQtNrxiVlaprhtwBapZ_aZhYfmVZGC", localSrc: "assets/momen-videos/momen-3.mp4", src: "assets/momen-videos/momen-3.mp4", caption: "Cerita manis yang abangg simpan 🎥" },
+  { type: "video", driveId: "1WdXAQHeQyZiwyyEaGzonqD0qTNFCLN49", localSrc: "assets/momen-videos/momen-4.mp4", src: "assets/momen-videos/momen-4.mp4", caption: "Kenangan spesial untuk adeek emaa ✨" },
   { type: "photo", driveId: "1-PL_E-gxsXGlyjutnq4y4kRTF-A-mcbj", src: "https://drive.google.com/thumbnail?id=1-PL_E-gxsXGlyjutnq4y4kRTF-A-mcbj&sz=w1600" },
   { type: "photo", driveId: "1KKk-SYMkbq5ySm0J0szq-IMGcCPy47aI", src: "https://drive.google.com/thumbnail?id=1KKk-SYMkbq5ySm0J0szq-IMGcCPy47aI&sz=w1600" },
   { type: "photo", driveId: "1YHTMqGFc6KfiJ0VuPG3F_s9BAq4k9EEf", src: "https://drive.google.com/thumbnail?id=1YHTMqGFc6KfiJ0VuPG3F_s9BAq4k9EEf&sz=w1600" },
@@ -732,7 +732,7 @@ function renderGallery() {
       card.className = "polaroid";
       card.innerHTML = `
         <div class="polaroid-media">
-          <video src="${src}" controls muted playsinline preload="none"></video>
+          <video src="${src}" controls muted playsinline preload="metadata"></video>
         </div>
       `;
       attachSilentVideoWithMusic(card.querySelector("video"));
@@ -837,6 +837,7 @@ function switchTab(viewId) {
   document.querySelectorAll(".view-panel").forEach((panel) => {
     panel.classList.toggle("hidden", panel.id !== viewId);
   });
+  syncTopBarHeight();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1279,6 +1280,16 @@ document.querySelectorAll(".clickable-char").forEach((btn) => {
     charToastTimer = setTimeout(() => charToast.classList.add("hidden"), 3800);
   });
 });
+
+// Dynamically measure navbar height so sticky banners never hide underneath it
+function syncTopBarHeight() {
+  const tb = document.querySelector(".top-bar");
+  if (tb) {
+    document.documentElement.style.setProperty("--topbar-h", `${tb.offsetHeight}px`);
+  }
+}
+window.addEventListener("resize", syncTopBarHeight);
+setTimeout(syncTopBarHeight, 100);
 
 // Google Drive media sudah langsung terpasang di MEDIA_ITEMS & CUSTOM_TRACK_MEDIA
 renderPlaylist();
