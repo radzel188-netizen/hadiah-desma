@@ -2553,3 +2553,81 @@ body[data-theme="soft-green"] {
     display: none;
   }
 }
+
+
+/* =====================================================
+   MOBILE & UX FIXES:
+   1. All 5 navbar tabs visible on mobile (no cutoff)
+   2. Keep playlist video alive when on other tabs
+   3. Sticky romantic snack banner follows scroll
+   4. Visible flip-hint on mobile + clickable lightbox buttons
+   ===================================================== */
+#playlist-view.hidden {
+  display: block !important;
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.snacks-message-banner {
+  position: sticky;
+  top: 78px;
+  z-index: 35;
+}
+
+.momen-slider-track .flip-front .flip-hint {
+  z-index: 8;
+  white-space: normal !important;
+  max-width: 88%;
+  width: max-content;
+  text-align: center;
+  line-height: 1.35;
+  padding: 6px 14px;
+}
+
+.lightbox {
+  z-index: 200 !important;
+}
+
+.lb-content {
+  position: relative;
+  z-index: 205;
+}
+
+.lb-close,
+.lb-nav {
+  z-index: 220 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  .nav-tabs {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    overflow-x: visible !important;
+    gap: 5px !important;
+  }
+
+  .nav-tab {
+    font-size: 0.76rem !important;
+    padding: 6px 10px !important;
+  }
+
+  .snacks-message-banner {
+    top: 126px;
+    font-size: 0.9rem;
+    padding: 12px 14px;
+  }
+
+  .momen-slider-track .flip-front .flip-hint {
+    font-size: 0.74rem;
+    bottom: 10px;
+    max-width: 90%;
+  }
+}

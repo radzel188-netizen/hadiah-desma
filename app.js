@@ -455,11 +455,7 @@ function preloadTrackMedia(index) {
 function selectTrack(index, autoPlay = true) {
   currentTrackIndex = (index + TRACKS.length) % TRACKS.length;
   const track = TRACKS[currentTrackIndex];
-  const mediaForTrack = CUSTOM_TRACK_MEDIA[track.id];
   activeMediaElement = null;
-  if (autoPlay && mediaForTrack && mediaForTrack.isVideo) {
-    switchTab("playlist-view");
-  }
 
   applyTheme(track.theme);
   miniSongTitle.textContent = `${track.title} - ${track.artist}`;
@@ -553,11 +549,7 @@ function selectTrack(index, autoPlay = true) {
 function togglePlayPause() {
   const track = TRACKS[currentTrackIndex];
   const custom = CUSTOM_TRACK_MEDIA[track.id];
-  const shouldPlay = !isPlaying;
-  if (shouldPlay && custom && custom.isVideo) {
-    switchTab("playlist-view");
-  }
-  isPlaying = shouldPlay;
+  isPlaying = !isPlaying;
   updatePlayUi();
 
   if (isPlaying) {
