@@ -219,32 +219,32 @@ const nativeAudioBar = document.getElementById("native-audio-bar");
 const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
   "blue": {
-    url: encodeURI("musik/yung kai - blue (official music video) (1).mp4") + "?v=playlist-video-assets-3",
+    url: "assets/videos/blue.mp4?v=faststart-1",
     posterUrl: "assets/video-posters/blue.jpg",
     isVideo: true
   },
   "anti-hero": {
-    url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
+    url: "assets/videos/anti-hero.mp4?v=faststart-1",
     posterUrl: "assets/video-posters/anti-hero.jpg",
     isVideo: true
   },
   "dimas-m": {
-    url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4") + "?v=playlist-video-assets-3",
+    url: "assets/videos/dimas-m.mp4?v=faststart-1",
     posterUrl: "assets/video-posters/dimas-m.jpg",
     isVideo: true
   },
   "aku-milikmu": {
-    url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4") + "?v=playlist-video-assets-3",
+    url: "assets/videos/aku-milikmu.mp4?v=faststart-1",
     posterUrl: "assets/video-posters/aku-milikmu.jpg",
     isVideo: true
   },
   "bersamamu": {
-    url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
+    url: "assets/videos/bersamamu.mp4?v=faststart-1",
     posterUrl: "assets/video-posters/bersamamu.jpg",
     isVideo: true
   },
   "vierra": {
-    url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4") + "?v=playlist-video-assets-3",
+    url: "assets/videos/vierra.mp4?v=faststart-1",
     posterUrl: "assets/video-posters/vierra.jpg",
     isVideo: true
   }
@@ -504,6 +504,8 @@ function selectTrack(index, autoPlay = true) {
       if (musicVideoPlayer.src !== targetUrl) {
         musicVideoPlayer.src = custom.url;
         musicVideoPlayer.load();
+      } else {
+        musicVideoPlayer.currentTime = 0;
       }
 
       musicVideoPlayer.onerror = () => {
@@ -512,22 +514,11 @@ function selectTrack(index, autoPlay = true) {
         }
       };
 
-      const startVideoAndAudioTogether = () => {
-        if (TRACKS[currentTrackIndex] !== track || !isPlaying) return;
-        musicVideoPlayer.currentTime = 0;
-        musicVideoPlayer.play().catch((error) => {
-          if (TRACKS[currentTrackIndex] === track) {
-            handleVideoPlaybackError(error);
-          }
-        });
-      };
-
-      if (musicVideoPlayer.readyState >= 3) {
-        startVideoAndAudioTogether();
-      } else {
-        musicVideoPlayer.addEventListener("canplay", startVideoAndAudioTogether, { once: true });
-        musicVideoPlayer.play().catch(() => {});
-      }
+      musicVideoPlayer.play().catch((error) => {
+        if (TRACKS[currentTrackIndex] === track && error && error.name !== "AbortError") {
+          handleVideoPlaybackError(error);
+        }
+      });
       return;
     }
 
