@@ -186,6 +186,7 @@ const MEDIA_ITEMS = [
 // State
 let currentTrackIndex = 0;
 let isPlaying = false;
+let drivePreviewActive = false;
 let audioCtx = null;
 let currentFilter = "photo";
 let lightboxIndex = 0;
@@ -213,6 +214,8 @@ const trackNote = document.getElementById("track-note");
 const localMp3Input = document.getElementById("local-mp3-input");
 const localMp3Row = document.getElementById("local-mp3-row");
 const musicVideoPlayer = document.getElementById("music-video-player");
+const driveMusicFrame = document.getElementById("drive-music-frame");
+const drivePreviewNote = document.getElementById("drive-preview-note");
 const nativeAudioBar = document.getElementById("native-audio-bar");
 const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
@@ -401,6 +404,15 @@ function updatePlayUi() {
   btnPlayPause.textContent = isPlaying ? "⏸" : "▶";
   btnMainPlay.textContent = isPlaying ? "⏸ Jeda Musik" : "▶ Putar Musik";
   vinylDisc.classList.toggle("spinning", isPlaying);
+  btnPlayPause.disabled = drivePreviewActive;
+  btnMainPlay.disabled = drivePreviewActive;
+}
+
+function handleAudioPlaybackError(error) {
+  isPlaying = false;
+  updatePlayUi();
+  trackNote.textContent = "Audio gagal diputar. Coba tekan Putar lagi atau periksa koneksi.";
+  console.error("Audio playback failed:", error);
 }
 
 function selectTrack(index, autoPlay = true) {
@@ -527,29 +539,42 @@ renderPlaylist();
 
     const custom = CUSTOM_TRACK_MEDIA[track.id];
     const driveIframe = document.getElementById("drive-music-iframe");
+    drivePreviewActive = false;
+    if (driveMusicFrame) driveMusicFrame.classList.add("hidden");
+    if (drivePreviewNote) drivePreviewNote.classList.add("hidden");
     if (custom && custom.isVideo && musicVideoPlayer) {
       if (visibleAudioMirror) visibleAudioMirror.pause();
       if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
-      if (driveIframe) driveIframe.classList.add("hidden");
       musicVideoPlayer.classList.remove("hidden");
       if (musicVideoPlayer.src !== custom.url) {
         musicVideoPlayer.src = custom.url;
       }
       musicVideoPlayer.onerror = () => {
-        if (custom.previewUrl && driveIframe) {
+        if (custom.previewUrl && driveIframe && driveMusicFrame) {
           musicVideoPlayer.classList.add("hidden");
           driveIframe.src = custom.previewUrl;
-          driveIframe.classList.remove("hidden");
+          driveMusicFrame.classList.remove("hidden");
+          if (drivePreviewNote) drivePreviewNote.classList.remove("hidden");
+          drivePreviewActive = true;
+          isPlaying = false;
+          updatePlayUi();
+        } else {
+          handleAudioPlaybackError(new Error("Video source could not be loaded."));
         }
       };
       musicVideoPlayer.currentTime = 0;
-      musicVideoPlayer.play().catch(() => {});
+      musicVideoPlayer.play().catch(handleAudioPlaybackError);
       return;
     }
 
     if (driveIframe) {
       driveIframe.src = "";
-      driveIframe.classList.add("hidden");
+    }
+    if (driveMusicFrame) {
+      driveMusicFrame.classList.add("hidden");
+    }
+    if (drivePreviewNote) {
+      drivePreviewNote.classList.add("hidden");
     }
 
     if (musicVideoPlayer) {
@@ -565,20 +590,19 @@ renderPlaylist();
       }
       visibleAudioMirror.loop = track.id !== "hbd" && !custom;
       visibleAudioMirror.currentTime = 0;
-      visibleAudioMirror.play().catch(() => {
-        ensureAudioCtx();
-        startRomanticVideoMusic();
-      });
+      visibleAudioMirror.play().catch(handleAudioPlaybackError);
     } else {
       hbdAudio.src = targetSrc;
       hbdAudio.loop = track.id !== "hbd" && !custom;
       hbdAudio.currentTime = 0;
-      hbdAudio.play().catch(() => {});
+      hbdAudio.play().catch(handleAudioPlaybackError);
     }
   }
 }
 
 function togglePlayPause() {
+  if (drivePreviewActive) return;
+
   isPlaying = !isPlaying;
   updatePlayUi();
   const track = TRACKS[currentTrackIndex];
@@ -588,11 +612,11 @@ function togglePlayPause() {
     if (romanticAudio) romanticAudio.pause();
     stopRomanticVideoMusic();
     if (custom && custom.isVideo && musicVideoPlayer) {
-      musicVideoPlayer.play().catch(() => {});
+      musicVideoPlayer.play().catch(handleAudioPlaybackError);
     } else if (visibleAudioMirror) {
-      visibleAudioMirror.play().catch(() => {});
+      visibleAudioMirror.play().catch(handleAudioPlaybackError);
     } else {
-      hbdAudio.play().catch(() => {});
+      hbdAudio.play().catch(handleAudioPlaybackError);
     }
   } else {
     if (musicVideoPlayer) musicVideoPlayer.pause();
