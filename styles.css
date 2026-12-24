@@ -1,0 +1,2545 @@
+/* =====================================================
+   Selamat Ulang Tahun Desma - Soft Girly Pastel Themes
+   ===================================================== */
+
+:root {
+  /* Default Theme: Peach Pink & Denim Blue */
+  --bg-grad-1: #fff0ec;
+  --bg-grad-2: #e6eff8;
+  --bg-grad-3: #ffe3dc;
+  --accent-primary: #f29ca3;     /* Soft Peach Pink */
+  --accent-secondary: #6c8ead;   /* Soft Denim Blue */
+  --accent-soft: #fde2e4;
+  --accent-soft-2: #dce7f3;
+  --text-main: #3d3442;
+  --text-muted: #6c6373;
+  --card-bg: rgba(255, 255, 255, 0.84);
+  --card-border: rgba(242, 156, 163, 0.35);
+  --shadow-soft: 0 14px 36px rgba(108, 142, 173, 0.14);
+}
+
+/* Theme 2: blue - yung kai (Denim Sky & Cloud Pink) */
+body[data-theme="denim-sky"] {
+  --bg-grad-1: #eaf3fb;
+  --bg-grad-2: #fdeef2;
+  --bg-grad-3: #dbeafe;
+  --accent-primary: #729bc4;
+  --accent-secondary: #f3a6b8;
+  --accent-soft: #e0eefb;
+  --accent-soft-2: #fce7ec;
+  --card-border: rgba(114, 155, 196, 0.35);
+  --shadow-soft: 0 14px 36px rgba(114, 155, 196, 0.16);
+}
+
+/* Theme 3: Anti Hero (Soft Lavender & Rose) */
+body[data-theme="lavender-rose"] {
+  --bg-grad-1: #f5effb;
+  --bg-grad-2: #fdeef3;
+  --bg-grad-3: #ede4fa;
+  --accent-primary: #b89fd8;
+  --accent-secondary: #e8a2b4;
+  --accent-soft: #efe7fa;
+  --accent-soft-2: #fbe4eb;
+  --card-border: rgba(184, 159, 216, 0.38);
+  --shadow-soft: 0 14px 36px rgba(160, 130, 195, 0.15);
+}
+
+/* Theme 4: Dimas M (Warm Peach Blossom & Vanilla Cream) */
+body[data-theme="peach-cream"] {
+  --bg-grad-1: #fff6ee;
+  --bg-grad-2: #ffece4;
+  --bg-grad-3: #fef2dc;
+  --accent-primary: #f4a48e;
+  --accent-secondary: #d48c84;
+  --accent-soft: #ffe8de;
+  --accent-soft-2: #fdf0d8;
+  --card-border: rgba(244, 164, 142, 0.38);
+  --shadow-soft: 0 14px 36px rgba(212, 140, 132, 0.14);
+}
+
+/* Theme 5: Aku Milikmu (Dusty Rose & Mauve Pink) */
+body[data-theme="cotton-candy"] {
+  --bg-grad-1: #fdf0f5;
+  --bg-grad-2: #f4ecf9;
+  --bg-grad-3: #fce4ec;
+  --accent-primary: #e598b2;
+  --accent-secondary: #b993c6;
+  --accent-soft: #fbe3ec;
+  --accent-soft-2: #efe3f5;
+  --card-border: rgba(229, 152, 178, 0.38);
+  --shadow-soft: 0 14px 36px rgba(205, 135, 165, 0.15);
+}
+
+/* Theme 6: Bersamamu (Buttercream & Soft Blush) */
+body[data-theme="butter-blush"] {
+  --bg-grad-1: #fffaf0;
+  --bg-grad-2: #fff0f3;
+  --bg-grad-3: #fef3d6;
+  --accent-primary: #f2b5bd;
+  --accent-secondary: #e2b86b;
+  --accent-soft: #ffe8ec;
+  --accent-soft-2: #fdf0cf;
+  --card-border: rgba(242, 181, 189, 0.4);
+  --shadow-soft: 0 14px 36px rgba(226, 184, 107, 0.14);
+}
+
+/* Theme 7: Vierra - Hijau Lembut (Soft Matcha & Mint Cream) */
+body[data-theme="soft-green"] {
+  --bg-grad-1: #eef8f2;
+  --bg-grad-2: #f6fbf5;
+  --bg-grad-3: #e0f3e7;
+  --accent-primary: #82c49e;
+  --accent-secondary: #689f84;
+  --accent-soft: #dcf2e4;
+  --accent-soft-2: #eaf7ee;
+  --card-border: rgba(130, 196, 158, 0.42);
+  --shadow-soft: 0 14px 36px rgba(104, 159, 132, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Quicksand", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.8s ease, color 0.4s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* Floating Background Blobs */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  transition: background 0.8s ease;
+}
+
+.blob-1 {
+  width: 340px;
+  height: 340px;
+  background: var(--accent-primary);
+  top: -80px;
+  left: -80px;
+  animation: floatBlob 14s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 380px;
+  height: 380px;
+  background: var(--accent-secondary);
+  bottom: -100px;
+  right: -80px;
+  animation: floatBlob 18s ease-in-out infinite reverse;
+}
+
+.blob-3 {
+  width: 260px;
+  height: 260px;
+  background: var(--accent-soft);
+  top: 45%;
+  left: 55%;
+  animation: floatBlob 16s ease-in-out infinite;
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -28px) scale(1.06); }
+}
+
+/* ========================
+   1. INTRO SCREEN
+   ======================== */
+.intro-screen {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.intro-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  border: 2px solid rgba(255, 181, 167, 0.5);
+  box-shadow: 0 22px 60px rgba(91, 127, 166, 0.18);
+  border-radius: 36px;
+  padding: 36px 28px 34px;
+  max-width: 680px;
+  width: 100%;
+  text-align: center;
+  animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.intro-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffd6cf, #dce7f5);
+  color: #556b84;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.intro-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #e77c88, #5b7fa6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.intro-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* Characters Stage */
+.characters-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  margin: 12px auto 24px;
+  flex-wrap: wrap;
+}
+
+.character-wrap {
+  position: relative;
+  width: 185px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.speech-bubble {
+  background: #ffffff;
+  border: 2px solid #f4b6bc;
+  color: #4f4656;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 16px;
+  margin-bottom: 6px;
+  box-shadow: 0 6px 16px rgba(91, 127, 166, 0.12);
+  animation: floatBubble 3s ease-in-out infinite;
+}
+
+.zoro-bubble {
+  border-color: #88a9c3;
+  animation-delay: 0.8s;
+}
+
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.capy-svg {
+  width: 175px;
+  height: auto;
+  animation: capyBounce 2.6s ease-in-out infinite;
+}
+
+.zoro-svg {
+  width: 175px;
+  height: auto;
+  animation: zoroSway 3s ease-in-out infinite;
+}
+
+@keyframes capyBounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-8px) scale(1.02, 0.98); }
+}
+
+@keyframes zoroSway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+.capy-eyes {
+  transform-origin: center 76px;
+  animation: blinkEye 4.2s infinite;
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+
+.yuzu-bounce {
+  animation: capyBounce 2.6s ease-in-out infinite;
+  animation-delay: 0.15s;
+}
+
+/* Buka Button */
+.btn-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #f497a0 0%, #6c8ead 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding: 15px 44px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(108, 142, 173, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-open:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 16px 34px rgba(244, 151, 160, 0.45);
+}
+
+.btn-open:active {
+  transform: scale(0.97);
+}
+
+.intro-hint {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ========================
+   2. MAIN CONTENT
+   ======================== */
+.main-content {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 60px;
+  animation: fadeInMain 0.9s ease;
+}
+
+@keyframes fadeInMain {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.top-bar {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.top-bar-inner {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  border-radius: 999px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.mini-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  border: none;
+  background: var(--accent-soft);
+  color: var(--text-main);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.play-btn {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.now-playing-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.song-name {
+  font-weight: 700;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-badge {
+  background: var(--accent-soft-2);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.76rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Shared Section Layout */
+section {
+  max-width: 1060px;
+  margin: 34px auto 0;
+  padding: 0 18px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+/* Hero Section */
+.hero-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 2px solid var(--card-border);
+  border-radius: 32px;
+  padding: 38px 26px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.hero-pill {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 7px 16px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.hero-from {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pacar-tag {
+  background: var(--accent-soft-2);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.hero-lead {
+  max-width: 650px;
+  margin: 0 auto 20px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  font-weight: 600;
+}
+
+.hero-mascots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mascot-chip {
+  background: #ffffff;
+  border: 1.5px solid var(--card-border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Wishes Section */
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.wish-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid var(--card-border);
+  border-radius: 26px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, border-color 0.6s ease;
+}
+
+.wish-card:hover {
+  transform: translateY(-4px);
+}
+
+.wish-card-featured {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), var(--accent-soft));
+}
+
+.wish-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.wish-card h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.wish-card p {
+  color: var(--text-muted);
+  line-height: 1.68;
+  font-weight: 600;
+  font-size: 0.97rem;
+}
+
+.signature {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: "Caveat", cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+/* Music Player Section */
+.player-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .player-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.player-stage {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 2px solid var(--card-border);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.vinyl-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vinyl-disc {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-primary) 28%, #34303a 30%, #242029 65%, #3c3645 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.vinyl-disc.spinning {
+  animation: spinDisc 5s linear infinite;
+}
+
+@keyframes spinDisc {
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-center {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+
+.track-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.track-meta h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.track-meta p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.track-note {
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.player-controls-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.btn-soft {
+  background: var(--accent-soft-2);
+  color: var(--text-main);
+  border: 1.5px solid var(--card-border);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.btn-soft.primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.btn-soft:hover {
+  transform: translateY(-2px);
+}
+
+.yt-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--card-border);
+}
+
+.yt-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  gap: 8px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-soft-2));
+}
+
+.audio-tip {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Playlist List */
+.playlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 18px;
+  padding: 12px 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.playlist-item:hover {
+  transform: translateX(4px);
+}
+
+.playlist-item.active {
+  background: linear-gradient(135deg, var(--accent-soft), #ffffff);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.playlist-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.playlist-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.playlist-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.playlist-artist {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.playlist-theme-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+/* Theme Pills */
+.theme-pills-wrap {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.theme-pills-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.theme-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-pill {
+  border: 1.5px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.theme-pill:hover {
+  transform: translateY(-2px);
+}
+
+/* ========================
+   DUBAI CHEWY COOKIE (HIJAU LEMBUT)
+   ======================== */
+.cookie-card {
+  background: linear-gradient(135deg, #eef9f2 0%, #f8fdf9 60%, #e4f5ea 100%);
+  border: 2px solid rgba(130, 196, 158, 0.45);
+  border-radius: 30px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 14px 36px rgba(104, 159, 132, 0.14);
+}
+
+@media (max-width: 720px) {
+  .cookie-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.cookie-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cookie-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.cookie-btn:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.cookie-btn:active {
+  transform: scale(0.92);
+}
+
+.cookie-svg {
+  width: 210px;
+  height: auto;
+}
+
+.cookie-tap-hint {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4f7d63;
+  margin-top: 4px;
+}
+
+.cookie-badge {
+  display: inline-block;
+  background: #d8f3dc;
+  color: #2d6a4f;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cookie-info h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #2d4c3e;
+  margin-bottom: 8px;
+}
+
+.cookie-info p {
+  color: #4e6b5c;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.cookie-message-box {
+  background: #ffffff;
+  border: 1.5px dashed #82c49e;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: #2d6a4f;
+  margin-bottom: 10px;
+}
+
+.cookie-stats {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4f7d63;
+}
+
+/* ========================
+   GALLERY SECTION
+   ======================== */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  border: 1.5px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 16px;
+}
+
+.polaroid {
+  background: #ffffff;
+  padding: 10px 10px 16px;
+  border-radius: 18px;
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid:hover {
+  transform: translateY(-5px) rotate(1deg);
+}
+
+.polaroid-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+
+.polaroid-media img,
+.polaroid-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(34, 34, 59, 0.72);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.polaroid-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(25, 20, 32, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lb-content {
+  max-width: 90vw;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lb-content img,
+.lb-content video {
+  max-width: 86vw;
+  max-height: 78vh;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.lb-close,
+.lb-nav {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2c2433;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.lb-close { top: 18px; right: 18px; }
+.lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  margin-top: 48px;
+  padding: 0 18px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+
+/* ========================
+   NAV TABS (Hadiah & Photobooth)
+   ======================== */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-tab {
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-tab:hover {
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #ffffff;
+}
+
+/* ========================
+   ANIMATED CAPYBARAS EVERYWHERE
+   ======================== */
+.hero-capy-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.mini-capy-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid var(--card-border);
+  border-radius: 22px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.capy-sit-anim {
+  animation: capyBounce 2.5s ease-in-out infinite;
+}
+
+.capy-golek-anim {
+  animation: capyGolek 2.8s ease-in-out infinite;
+}
+
+@keyframes capyGolek {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-3px); }
+}
+
+.golek-paw {
+  transform-origin: center;
+  animation: pawWiggle 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes pawWiggle {
+  from { transform: translateY(0) rotate(-6deg); }
+  to { transform: translateY(-3px) rotate(8deg); }
+}
+
+.capy-bath-anim {
+  animation: bathBob 2.6s ease-in-out infinite;
+}
+
+@keyframes bathBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.steam-1, .steam-2 {
+  animation: steamRise 2.2s ease-in-out infinite;
+}
+
+.steam-2 {
+  animation-delay: 0.7s;
+}
+
+@keyframes steamRise {
+  0%, 100% { transform: translateY(0); opacity: 0.35; }
+  50% { transform: translateY(-6px); opacity: 0.9; }
+}
+
+/* Capybara Walking Parade */
+.capy-parade-track {
+  max-width: 1060px;
+  margin: 26px auto 0;
+  padding: 12px 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1.5px dashed var(--card-border);
+}
+
+.capy-walker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  animation: walkAcross 16s linear infinite;
+}
+
+@keyframes walkAcross {
+  0% { transform: translateX(-180px); }
+  100% { transform: translateX(1060px); }
+}
+
+.walker-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.leg-a {
+  transform-origin: top center;
+  animation: legSwingA 0.55s ease-in-out infinite alternate;
+}
+
+.leg-b {
+  transform-origin: top center;
+  animation: legSwingB 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes legSwingA {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes legSwingB {
+  from { transform: rotate(14deg); }
+  to { transform: rotate(-14deg); }
+}
+
+/* Capybara Sitting on Crocodile */
+.croc-capy-section {
+  text-align: center;
+}
+
+.croc-capy-stage {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.capy-croc-anim {
+  animation: crocGlide 4s ease-in-out infinite;
+}
+
+@keyframes crocGlide {
+  0%, 100% { transform: translateX(-10px) translateY(0); }
+  50% { transform: translateX(10px) translateY(-5px); }
+}
+
+.croc-caption {
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* ========================
+   3D FLIP PHOTO CARDS
+   ======================== */
+.flip-card {
+  perspective: 1100px;
+  height: 270px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  border: 1.5px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.flip-front {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.flip-front .polaroid-media {
+  flex: 1;
+  aspect-ratio: auto;
+}
+
+.flip-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.zoom-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #ffffff 0%, var(--accent-soft) 55%, var(--accent-soft-2) 100%);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.flip-back-heart {
+  font-size: 1.6rem;
+}
+
+.flip-back-msg {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.flip-back-tap {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+/* ========================
+   PHOTOBOOTH STUDIO
+   ======================== */
+.pb-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .pb-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pb-camera-card,
+.pb-preview-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 2px solid var(--card-border);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.pb-preview-card {
+  text-align: center;
+}
+
+.pb-preview-card h3 {
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+
+.pb-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #231f29;
+  border: 2px solid var(--card-border);
+  margin-bottom: 14px;
+}
+
+#pb-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#pb-video.mirrored {
+  transform: scaleX(-1);
+}
+
+.pb-camera-off {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(242, 156, 163, 0.35), rgba(108, 142, 173, 0.45));
+}
+
+.pb-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.pb-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.pb-flash.active {
+  opacity: 0.92;
+}
+
+.pb-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pb-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pb-opt-group label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.pb-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pb-pill {
+  border: 1.5px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pb-pill.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+#pb-canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1.5px solid var(--card-border);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+.pb-download-row {
+  margin-top: 14px;
+}
+
+
+/* ========================
+   ZORO SOLO & BLINKING EYE
+   ======================== */
+.zoro-solo {
+  width: 220px;
+}
+
+.zoro-solo .zoro-svg {
+  width: 210px;
+}
+
+.zoro-blink-eye {
+  transform-origin: 128px 80px;
+  animation: zoroBlink 3.6s infinite;
+}
+
+@keyframes zoroBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+
+/* ========================
+   FLOATING SIDE CAPYBARAS
+   ======================== */
+.side-capy {
+  position: fixed;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+.side-capy-left {
+  left: 16px;
+  bottom: 24px;
+}
+
+.side-capy-right {
+  right: 16px;
+  bottom: 24px;
+}
+
+@media (max-width: 1180px) {
+  .side-capy {
+    width: 66px;
+    opacity: 0.85;
+  }
+  .side-capy svg {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.capy-float-anim {
+  animation: capyFloat 3.4s ease-in-out infinite;
+}
+
+.capy-float-anim-delay {
+  animation: capyFloat 3.4s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+@keyframes capyFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.mid-capy-section {
+  margin-top: 26px;
+}
+
+/* ========================
+   BIG PHOTO & VIDEO STACK (TIDAK BERDERET KECIL)
+   ======================== */
+.gallery-big-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.gallery-big-stack .flip-card {
+  width: 100%;
+  height: 500px;
+}
+
+.gallery-big-stack .polaroid {
+  width: 100%;
+  padding: 14px 14px 20px;
+}
+
+.gallery-big-stack .polaroid .polaroid-media {
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-big-stack .flip-back {
+  padding: 36px 28px;
+}
+
+.gallery-big-stack .flip-back-heart {
+  font-size: 2.5rem;
+}
+
+.gallery-big-stack .flip-back-msg {
+  font-size: 1.25rem;
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+.video-music-note {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .gallery-big-stack .flip-card {
+    height: 390px;
+  }
+  .gallery-big-stack .flip-back-msg {
+    font-size: 1.05rem;
+  }
+}
+
+
+/* =====================================================
+   BRIGHTER PEACH PINK & DENIM BLUE (LESS WHITE!)
+   ===================================================== */
+:root {
+  --bg-grad-1: #ffc4b8;
+  --bg-grad-2: #b9d1ea;
+  --bg-grad-3: #ffd4cb;
+  --accent-primary: #ff8e86;
+  --accent-secondary: #5a82b0;
+  --accent-soft: #ffd6ce;
+  --accent-soft-2: #c5daf0;
+  --card-bg: linear-gradient(145deg, rgba(255, 214, 206, 0.88) 0%, rgba(197, 218, 240, 0.88) 100%);
+  --card-border: rgba(90, 130, 176, 0.42);
+}
+
+.intro-card {
+  background: linear-gradient(145deg, rgba(255, 212, 203, 0.92), rgba(194, 216, 240, 0.92));
+  border-color: rgba(255, 142, 134, 0.6);
+}
+
+.top-bar-inner {
+  background: linear-gradient(135deg, rgba(255, 214, 206, 0.92), rgba(197, 218, 240, 0.92));
+  border-radius: 26px;
+}
+
+.wish-card-featured {
+  background: linear-gradient(145deg, rgba(255, 196, 184, 0.92), rgba(185, 209, 234, 0.92));
+}
+
+.mini-capy-card,
+.mascot-chip,
+.playlist-item,
+.theme-pill,
+.filter-btn {
+  background: linear-gradient(135deg, rgba(255, 224, 218, 0.9), rgba(210, 227, 245, 0.9));
+}
+
+.flip-face {
+  background: linear-gradient(145deg, #ffd6ce, #c5daf0);
+}
+
+.quick-jump-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* =====================================================
+   DUBAI & JAJANAN SECTION (6 SNACKS)
+   ===================================================== */
+.snacks-message-banner {
+  background: linear-gradient(135deg, rgba(255, 196, 184, 0.92), rgba(197, 218, 240, 0.92));
+  border: 2px dashed var(--accent-secondary);
+  border-radius: 22px;
+  padding: 16px 20px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--text-main);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.snacks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.snack-card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 26px;
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-main);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.snack-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.snack-card:active {
+  transform: scale(0.96);
+}
+
+.snack-dubai {
+  background: linear-gradient(145deg, rgba(200, 238, 215, 0.92), rgba(255, 214, 206, 0.9));
+  border-color: rgba(116, 198, 157, 0.65);
+}
+
+.snack-card h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.snack-card p {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.snack-counter {
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* =====================================================
+   MOBILE / HP RESPONSIVE LAYOUT (SEPERTI WEB DI HP)
+   ===================================================== */
+@media (max-width: 768px) {
+  .top-bar {
+    top: 6px;
+    padding: 0 8px;
+  }
+
+  .top-bar-inner {
+    padding: 10px 10px;
+    border-radius: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .nav-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    justify-content: flex-start;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    padding: 7px 12px;
+  }
+
+  .mini-player {
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.45);
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+
+  .song-name {
+    max-width: 130px;
+  }
+
+  .hero-card,
+  .player-stage,
+  .pb-camera-card,
+  .pb-preview-card {
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+
+  .side-capy {
+    bottom: 10px;
+    opacity: 0.72;
+  }
+
+  .side-capy-left { left: 4px; }
+  .side-capy-right { right: 4px; }
+
+  .gallery-big-stack .flip-card {
+    height: 370px;
+  }
+}
+
+
+/* Fix #yt-player sizing so YouTube iframe is never clipped */
+#yt-player {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#yt-player iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.native-audio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.native-audio-bar audio {
+  height: 34px;
+  max-width: 100%;
+  flex: 1;
+  min-width: 200px;
+}
+
+
+/* =====================================================
+   CLEAN MUSIC BANNER (NO ERROR 153)
+   ===================================================== */
+.yt-card-banner {
+  border-radius: 18px;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-soft-2));
+  border: 1.5px solid var(--card-border);
+  text-align: center;
+}
+
+.yt-placeholder-clean {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.yt-placeholder-clean small {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* =====================================================
+   MOMEN SLIDER: BERGESER DARI KANAN KE KIRI
+   ===================================================== */
+.momen-slider-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 14px 6px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.momen-slider-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: slideRightToLeft 75s linear infinite;
+}
+
+.momen-slider-viewport:hover .momen-slider-track,
+.momen-slider-track.paused {
+  animation-play-state: paused;
+}
+
+@keyframes slideRightToLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.momen-slider-track .flip-card {
+  flex: 0 0 380px;
+  width: 380px;
+  height: 460px;
+}
+
+.momen-slider-track .polaroid {
+  flex: 0 0 380px;
+  width: 380px;
+  height: 460px;
+  padding: 12px;
+}
+
+.momen-slider-track .polaroid .polaroid-media {
+  flex: 1;
+  aspect-ratio: auto;
+}
+
+.momen-slider-track .flip-back {
+  padding: 28px 22px;
+}
+
+.momen-slider-track .flip-back-msg {
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .momen-slider-track .flip-card,
+  .momen-slider-track .polaroid {
+    flex: 0 0 300px;
+    width: 300px;
+    height: 380px;
+  }
+}
+
+
+/* =====================================================
+   MORE VIBRANT PEACH PINK & DENIM BLUE
+   ===================================================== */
+:root {
+  --bg-grad-1: #ffaa9f;
+  --bg-grad-2: #8fb6e2;
+  --bg-grad-3: #ffc4ba;
+  --accent-primary: #ff7b72;
+  --accent-secondary: #4876a8;
+  --accent-soft: #ffc7be;
+  --accent-soft-2: #a9c7e8;
+  --card-bg: linear-gradient(145deg, rgba(255, 195, 185, 0.92) 0%, rgba(169, 199, 232, 0.92) 100%);
+  --card-border: rgba(72, 118, 168, 0.5);
+}
+
+.music-video-player {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  background: #1f1b24;
+}
+
+.companions-global {
+  max-width: 1060px;
+  margin: 26px auto 0;
+  padding: 0 18px;
+}
+
+.companions-box {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 28px;
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.companions-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+   FULL-WIDTH MANUAL SWIPE MOMEN (NO AUTO SCROLL)
+   ===================================================== */
+.gallery-full-section {
+  max-width: 100%;
+  padding: 0;
+}
+
+.momen-slider-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 10px 0 22px;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+
+.momen-slider-viewport:active {
+  cursor: grabbing;
+}
+
+.momen-slider-track {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  animation: none !important;
+}
+
+.momen-slider-track .flip-card,
+.momen-slider-track .polaroid {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 76vh;
+  min-height: 460px;
+  scroll-snap-align: center;
+  padding: 14px 20px;
+}
+
+.momen-slider-track .flip-face,
+.momen-slider-track .polaroid {
+  border-radius: 26px;
+}
+
+.momen-slider-track .polaroid-media img,
+.momen-slider-track .polaroid-media video {
+  object-fit: contain;
+  background: rgba(255, 214, 206, 0.45);
+}
+
+@media (max-width: 640px) {
+  .momen-slider-track .flip-card,
+  .momen-slider-track .polaroid {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 68vh;
+    min-height: 360px;
+    padding: 10px 12px;
+  }
+}
+
+
+/* =====================================================
+   1. SIDE COMPANIONS (KIRI & KANAN, BUKAN DI BAWAH)
+   ===================================================== */
+.side-companions {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.side-companions-left {
+  left: 10px;
+}
+
+.side-companions-right {
+  right: 10px;
+}
+
+.side-char {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 12px rgba(72, 118, 168, 0.18));
+}
+
+@media (max-width: 1120px) {
+  .side-companions {
+    top: auto;
+    bottom: 8px;
+    transform: none;
+    gap: 6px;
+    opacity: 0.85;
+  }
+  .side-companions-left { left: 4px; }
+  .side-companions-right { right: 4px; }
+  .side-char svg {
+    width: 48px;
+    height: 44px;
+  }
+}
+
+/* =====================================================
+   2. ALL SOFT THEMES: RICH PASTEL, KURANGI WARNA PUTIH!
+   ===================================================== */
+body[data-theme="peach-denim"] {
+  --bg-grad-1: #ffa99d;
+  --bg-grad-2: #8db5e3;
+  --bg-grad-3: #ffc1b6;
+  --accent-primary: #ff7a70;
+  --accent-secondary: #4876a8;
+  --accent-soft: #ffc7be;
+  --accent-soft-2: #a8c7e8;
+  --card-bg: linear-gradient(145deg, rgba(255, 195, 185, 0.92), rgba(169, 199, 232, 0.92));
+  --card-border: rgba(72, 118, 168, 0.5);
+}
+
+body[data-theme="denim-sky"] {
+  --bg-grad-1: #8bb8e8;
+  --bg-grad-2: #ffb5c8;
+  --bg-grad-3: #a2c7ee;
+  --accent-primary: #5787bd;
+  --accent-secondary: #e87a98;
+  --accent-soft: #b8d5f2;
+  --accent-soft-2: #ffcbd8;
+  --card-bg: linear-gradient(145deg, rgba(176, 208, 240, 0.92), rgba(255, 198, 214, 0.92));
+  --card-border: rgba(87, 135, 189, 0.48);
+}
+
+body[data-theme="lavender-rose"] {
+  --bg-grad-1: #cbb3eb;
+  --bg-grad-2: #ffb8cc;
+  --bg-grad-3: #d9c5f2;
+  --accent-primary: #9b7bc9;
+  --accent-secondary: #de7e9a;
+  --accent-soft: #decff5;
+  --accent-soft-2: #ffd0de;
+  --card-bg: linear-gradient(145deg, rgba(216, 198, 242, 0.92), rgba(255, 200, 216, 0.92));
+  --card-border: rgba(155, 123, 201, 0.48);
+}
+
+body[data-theme="peach-cream"] {
+  --bg-grad-1: #ffb49e;
+  --bg-grad-2: #ffd5a8;
+  --bg-grad-3: #ffc4b2;
+  --accent-primary: #eb846c;
+  --accent-secondary: #c97268;
+  --accent-soft: #ffd0c2;
+  --accent-soft-2: #ffe2c2;
+  --card-bg: linear-gradient(145deg, rgba(255, 196, 180, 0.92), rgba(255, 222, 186, 0.92));
+  --card-border: rgba(201, 114, 104, 0.48);
+}
+
+body[data-theme="cotton-candy"] {
+  --bg-grad-1: #f7b2cc;
+  --bg-grad-2: #d4b8eb;
+  --bg-grad-3: #fbc4d8;
+  --accent-primary: #d97298;
+  --accent-secondary: #9c72bd;
+  --accent-soft: #fbc9dc;
+  --accent-soft-2: #e2cff2;
+  --card-bg: linear-gradient(145deg, rgba(250, 196, 216, 0.92), rgba(220, 196, 240, 0.92));
+  --card-border: rgba(217, 114, 152, 0.48);
+}
+
+body[data-theme="butter-blush"] {
+  --bg-grad-1: #ffe09e;
+  --bg-grad-2: #ffb5c5;
+  --bg-grad-3: #ffe8b8;
+  --accent-primary: #e88496;
+  --accent-secondary: #cfa048;
+  --accent-soft: #ffc9d4;
+  --accent-soft-2: #ffebb8;
+  --card-bg: linear-gradient(145deg, rgba(255, 226, 168, 0.92), rgba(255, 194, 208, 0.92));
+  --card-border: rgba(207, 160, 72, 0.48);
+}
+
+body[data-theme="soft-green"] {
+  --bg-grad-1: #96dfb5;
+  --bg-grad-2: #b8ebd0;
+  --bg-grad-3: #83d4a7;
+  --accent-primary: #4ea877;
+  --accent-secondary: #3b825d;
+  --accent-soft: #b2ebd0;
+  --accent-soft-2: #c9f2dc;
+  --card-bg: linear-gradient(145deg, rgba(164, 230, 192, 0.92), rgba(196, 240, 216, 0.92));
+  --card-border: rgba(59, 130, 93, 0.5);
+}
+
+/* =====================================================
+   3. FIX PHOTOBOOTH ASPECT RATIO (ANTI GEPENG)
+   ===================================================== */
+#pb-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto !important;
+  aspect-ratio: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.pb-sticker-btn.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+
+/* =====================================================
+   MOMEN CAROUSEL: TANPA GARIS GESER + TANDA PANAH ‹ ›
+   ===================================================== */
+.momen-carousel-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.momen-slider-viewport {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.momen-slider-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.momen-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--card-border);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(72, 118, 168, 0.3);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.momen-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+.momen-arrow-left {
+  left: 14px;
+}
+
+.momen-arrow-right {
+  right: 14px;
+}
+
+.momen-counter {
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .momen-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 1.6rem;
+  }
+  .momen-arrow-left { left: 8px; }
+  .momen-arrow-right { right: 8px; }
+}
+
+.pb-sticker-hint {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+#pb-canvas {
+  cursor: crosshair;
+}
+
+
+/* Make side Capybaras & Zoro clickable with bounce + speech toast */
+.side-companions {
+  pointer-events: auto;
+}
+
+.clickable-char {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease;
+}
+
+.clickable-char:hover {
+  transform: scale(1.12);
+}
+
+.clickable-char:active {
+  transform: scale(0.92);
+}
+
+.char-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-soft-2));
+  border: 2px solid var(--card-border);
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(72, 118, 168, 0.28);
+  max-width: 90vw;
+  text-align: center;
+  animation: popIn 0.25s ease;
+}
+
+
+/* =====================================================
+   MOMEN: LEBIH KECIL, RAPIH DI TENGAH, TANPA KOTAK PUTIH
+   ===================================================== */
+.gallery-full-section {
+  max-width: 700px !important;
+  margin: 22px auto 0 !important;
+  padding: 0 16px !important;
+}
+
+.momen-slider-viewport {
+  padding: 8px 0 14px !important;
+}
+
+.momen-slider-track .flip-card,
+.momen-slider-track .polaroid {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  height: 440px !important;
+  min-height: 380px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.momen-slider-track .flip-front {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.momen-slider-track .flip-front .flip-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(61, 52, 66, 0.72);
+  color: #ffffff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.momen-slider-track .polaroid-media {
+  border-radius: 24px;
+  height: 100%;
+  width: 100%;
+  background: transparent !important;
+}
+
+.momen-slider-track .polaroid-media img,
+.momen-slider-track .polaroid-media video {
+  object-fit: cover !important;
+  border-radius: 24px;
+}
+
+.momen-slider-track .flip-back {
+  background: linear-gradient(145deg, var(--accent-soft), var(--accent-soft-2)) !important;
+}
+
+@media (max-width: 640px) {
+  .momen-slider-track .flip-card,
+  .momen-slider-track .polaroid {
+    height: 350px !important;
+    min-height: 320px !important;
+  }
+}
+
+
+/* Remove white from Photobooth pills & use soft theme colors */
+.pb-pill {
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-soft-2)) !important;
+  color: var(--text-main) !important;
+  border: 1.5px solid var(--card-border) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pb-pill:hover {
+  transform: translateY(-2px);
+}
+
+.pb-pill.active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px rgba(72, 118, 168, 0.25);
+}
+
+
+/* =====================================================
+   FULL ORIGINAL ASPECT RATIO (TIDAK DIPOTONG SAMA SEKALI)
+   ===================================================== */
+.polaroid-media img,
+.polaroid-media video,
+.momen-slider-track .polaroid-media img,
+.momen-slider-track .polaroid-media video,
+#pb-video {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(255, 214, 206, 0.28) !important;
+}
+
+.momen-slider-track .polaroid-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.momen-slider-track .flip-card,
+.momen-slider-track .polaroid {
+  height: 500px !important;
+}
+
+@media (max-width: 640px) {
+  .momen-slider-track .flip-card,
+  .momen-slider-track .polaroid {
+    height: 400px !important;
+  }
+}
+
+
+/* Ensure Momen arrow buttons always sit above video controls & click reliably */
+.momen-arrow {
+  z-index: 40 !important;
+  pointer-events: auto !important;
+}
+
+
+/* Place Momen arrows OUTSIDE the card so they NEVER cover text/photo/video */
+.momen-carousel-wrap {
+  gap: 14px;
+  justify-content: center;
+}
+
+.momen-arrow {
+  position: static !important;
+  transform: none !important;
+  flex-shrink: 0;
+}
+
+.momen-arrow:hover {
+  transform: scale(1.1) !important;
+}
+
+.momen-slider-viewport {
+  flex: 1;
+  min-width: 0;
+}
+
+.momen-slider-viewport.is-dragging {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
+.momen-slider-track .flip-back {
+  padding: 28px 30px !important;
+}
+
+@media (max-width: 640px) {
+  .momen-carousel-wrap {
+    gap: 6px;
+  }
+  .momen-arrow {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1.4rem !important;
+  }
+}
+
+
+/* Mobile GPU performance optimization (anti lag di HP) */
+@media (max-width: 768px) {
+  .intro-card,
+  .top-bar-inner,
+  .hero-card,
+  .wish-card,
+  .player-stage,
+  .pb-camera-card,
+  .pb-preview-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .blob {
+    display: none;
+  }
+}
