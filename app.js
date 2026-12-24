@@ -284,7 +284,7 @@ function togglePianoBg(forceState = null) {
 btnPianoBg.addEventListener("click", () => togglePianoBg());
 
 function advanceAfterTrackEnds(event) {
-  if (event.currentTarget === activeMediaElement && isPlaying) {
+  if (event.currentTarget === activeMediaElement) {
     nextTrack();
   }
 }
