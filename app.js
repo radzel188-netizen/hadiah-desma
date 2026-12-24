@@ -6,7 +6,7 @@ const TRACKS = [
   {
     id: "hbd",
     title: "Selamat Ulang Tahun",
-    artist: "Piano & Music Box Lembut (Python WAV)",
+    artist: "Piano & Music Box Lembut",
     note: "Nada musik asli Selamat Ulang Tahun dari abangg untuk adeek emaa 🎂",
     theme: "peach-denim",
     themeLabel: "Peach Pink & Denim",
@@ -148,6 +148,11 @@ const ROMANTIC_MESSAGES = [
   "Selamat ulang tahun, adeek emaa. Semoga abangg dan sayangg terus menumbuhkan lebih banyak kenangan manis seperti ini.",
   "Dari sekian banyak doa abangg hari ini, doa yang paling tulus adalah semoga sayangg selalu bahagia—selamanya."
 ];
+
+const AUDIO_MEDIA = {
+  hbd: "https://drive.google.com/uc?export=download&id=1oMf88ahwqfNeU_jmyUTw_X5NZNRv_nxp",
+  romantic: "https://drive.google.com/uc?export=download&id=1Z7DVGMatxWhyWViUX1tA_qC55tbmqWZ8"
+};
 
 const MEDIA_ITEMS = [
   { type: "photo", driveId: "1yVGODgez3ZW13_kcbyd7rjt2XKO7zsJk", src: "https://drive.google.com/thumbnail?id=1yVGODgez3ZW13_kcbyd7rjt2XKO7zsJk&sz=w1600" },
@@ -553,7 +558,7 @@ renderPlaylist();
     }
     if (nativeAudioBar) nativeAudioBar.classList.remove("hidden");
 
-    const targetSrc = custom ? custom.url : (track.id === "hbd" ? "assets/hbd.wav" : "assets/romantic.wav");
+    const targetSrc = custom ? custom.url : (track.id === "hbd" ? AUDIO_MEDIA.hbd : AUDIO_MEDIA.romantic);
     if (visibleAudioMirror) {
       if (!visibleAudioMirror.src.endsWith(targetSrc)) {
         visibleAudioMirror.src = targetSrc;
@@ -747,7 +752,7 @@ function renderGallery() {
   let photoMsgIdx = 0;
 
   items.forEach((item, idx) => {
-    const src = item.src || encodeURI(`momen/${item.file}`);
+    const src = item.src;
 
     if (item.type === "video") {
       const card = document.createElement("div");
@@ -804,7 +809,7 @@ function openLightbox(idx) {
   const items = getFilteredMedia();
   lightboxIndex = (idx + items.length) % items.length;
   const item = items[lightboxIndex];
-  const src = item.src || encodeURI(`momen/${item.file}`);
+  const src = item.src;
 
   if (item.type === "video") {
     lbContent.innerHTML = `<video src="${src}" controls muted autoplay playsinline></video>`;
@@ -1194,7 +1199,7 @@ btnOpen.addEventListener("click", () => {
   introScreen.classList.add("hidden");
   mainContent.classList.remove("hidden");
   launchConfetti();
-  selectTrack(0, true); // Memutar /api/hbd.wav (Selamat Ulang Tahun asli Python WAV), lalu otomatis ke blue - yung kai
+  selectTrack(0, true); // Memutar audio Drive, lalu otomatis ke blue - yung kai
 });
 
 btnPlayPause.addEventListener("click", togglePlayPause);
