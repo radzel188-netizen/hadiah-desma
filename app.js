@@ -603,10 +603,9 @@ renderPlaylist();
       videoPlayRequest.catch((error) => {
         if (TRACKS[currentTrackIndex] !== track) return;
         if (hasSeparateAudio) {
-          musicVideoPlayer.controls = true;
-          videoPlaybackNote.textContent = "Tekan putar pada video jika browser memblokir pemutaran otomatis.";
+          videoPlaybackNote.textContent = "Video belum mulai otomatis; gunakan tombol putar utama.";
           videoPlaybackNote.classList.remove("hidden");
-          console.warn("Playlist video autoplay was blocked; manual playback is available.", error);
+          console.warn("Playlist video autoplay was blocked; the main player can retry.", error);
         } else {
           handleVideoPlaybackError(error);
         }
@@ -663,10 +662,9 @@ function togglePlayPause() {
       videoPlayRequest.catch((error) => {
         if (TRACKS[currentTrackIndex] !== track || !isPlaying) return;
         if (custom.audioUrl && visibleAudioMirror) {
-          musicVideoPlayer.controls = true;
-          videoPlaybackNote.textContent = "Tekan putar pada video jika browser memblokir pemutaran otomatis.";
+          videoPlaybackNote.textContent = "Video belum mulai otomatis; gunakan tombol putar utama.";
           videoPlaybackNote.classList.remove("hidden");
-          console.warn("Playlist video autoplay was blocked; manual playback is available.", error);
+          console.warn("Playlist video autoplay was blocked; the main player can retry.", error);
         } else {
           handleVideoPlaybackError(error);
         }
