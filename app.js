@@ -186,7 +186,7 @@ const MEDIA_ITEMS = [
 // State
 let currentTrackIndex = 0;
 let isPlaying = false;
-let drivePreviewActive = false;
+let activeMediaElement = null;
 let audioCtx = null;
 let currentFilter = "photo";
 let lightboxIndex = 0;
@@ -214,39 +214,32 @@ const trackNote = document.getElementById("track-note");
 const localMp3Input = document.getElementById("local-mp3-input");
 const localMp3Row = document.getElementById("local-mp3-row");
 const musicVideoPlayer = document.getElementById("music-video-player");
-const driveMusicFrame = document.getElementById("drive-music-frame");
-const drivePreviewNote = document.getElementById("drive-preview-note");
+const videoPlaybackNote = document.getElementById("video-playback-note");
 const nativeAudioBar = document.getElementById("native-audio-bar");
 const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
   "blue": {
     url: encodeURI("musik/yung kai - blue (official music video) (1).mp4"),
-    previewUrl: "https://drive.google.com/file/d/1C2AGQN_zd-Jf8qf-Z8U5qd0ey9bsiyI-/preview",
     isVideo: true
   },
   "anti-hero": {
     url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4"),
-    previewUrl: "https://drive.google.com/file/d/18i0Gl828qnGjuS7oP4EGQv5tzmkIgW7b/preview",
     isVideo: true
   },
   "dimas-m": {
     url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4"),
-    previewUrl: "https://drive.google.com/file/d/1AArQVgvbDWdiu9A_hLknKzwi9_qsXSaU/preview",
     isVideo: true
   },
   "aku-milikmu": {
     url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4"),
-    previewUrl: "https://drive.google.com/file/d/1W1mQxG8qhn6_WGxliRQMx2BgJ8_8zrKp/preview",
     isVideo: true
   },
   "bersamamu": {
     url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4"),
-    previewUrl: "https://drive.google.com/file/d/1dFNLYAczyG5FFj1tn_htyaU0cvZK5uij/preview",
     isVideo: true
   },
   "vierra": {
     url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4"),
-    previewUrl: "https://drive.google.com/file/d/1cZZ6ljfQsi1B32ggagv05_9bjpvHUkf4/preview",
     isVideo: true
   }
 };
@@ -284,19 +277,16 @@ function togglePianoBg(forceState = null) {
 
 btnPianoBg.addEventListener("click", () => togglePianoBg());
 
-hbdAudio.addEventListener("ended", () => {
-  if (currentTrackIndex === 0 && isPlaying) {
-    selectTrack(1, true); // Otomatis lanjut ke blue - yung kai
+function advanceAfterTrackEnds(event) {
+  if (event.currentTarget === activeMediaElement && isPlaying) {
+    if (currentTrackIndex === 0) switchTab("playlist-view");
+    nextTrack();
   }
-});
-
-if (visibleAudioMirror) {
-  visibleAudioMirror.addEventListener("ended", () => {
-    if (currentTrackIndex === 0 && isPlaying) {
-      selectTrack(1, true);
-    }
-  });
 }
+
+[hbdAudio, visibleAudioMirror, musicVideoPlayer].forEach((media) => {
+  if (media) media.addEventListener("ended", advanceAfterTrackEnds);
+});
 
 function renderYouTubeEmbed(track) {
   ytPlaceholder.classList.add("hidden");
@@ -404,8 +394,6 @@ function updatePlayUi() {
   btnPlayPause.textContent = isPlaying ? "⏸" : "▶";
   btnMainPlay.textContent = isPlaying ? "⏸ Jeda Musik" : "▶ Putar Musik";
   vinylDisc.classList.toggle("spinning", isPlaying);
-  btnPlayPause.disabled = drivePreviewActive;
-  btnMainPlay.disabled = drivePreviewActive;
 }
 
 function handleAudioPlaybackError(error) {
@@ -415,9 +403,21 @@ function handleAudioPlaybackError(error) {
   console.error("Audio playback failed:", error);
 }
 
+function handleVideoPlaybackError(error) {
+  activeMediaElement = null;
+  isPlaying = false;
+  updatePlayUi();
+  if (videoPlaybackNote) {
+    videoPlaybackNote.textContent = "Video playlist tidak dapat diputar. Periksa koneksi atau file musik.";
+    videoPlaybackNote.classList.remove("hidden");
+  }
+  console.error("Video playback failed:", error);
+}
+
 function selectTrack(index, autoPlay = true) {
   currentTrackIndex = (index + TRACKS.length) % TRACKS.length;
   const track = TRACKS[currentTrackIndex];
+  activeMediaElement = null;
 
   applyTheme(track.theme);
   miniSongTitle.textContent = `${track.title} - ${track.artist}`;
@@ -538,10 +538,7 @@ renderPlaylist();
     stopRomanticVideoMusic();
 
     const custom = CUSTOM_TRACK_MEDIA[track.id];
-    const driveIframe = document.getElementById("drive-music-iframe");
-    drivePreviewActive = false;
-    if (driveMusicFrame) driveMusicFrame.classList.add("hidden");
-    if (drivePreviewNote) drivePreviewNote.classList.add("hidden");
+    if (videoPlaybackNote) videoPlaybackNote.classList.add("hidden");
     if (custom && custom.isVideo && musicVideoPlayer) {
       if (visibleAudioMirror) visibleAudioMirror.pause();
       if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
@@ -550,31 +547,19 @@ renderPlaylist();
         musicVideoPlayer.src = custom.url;
       }
       musicVideoPlayer.onerror = () => {
-        if (custom.previewUrl && driveIframe && driveMusicFrame) {
-          musicVideoPlayer.classList.add("hidden");
-          driveIframe.src = custom.previewUrl;
-          driveMusicFrame.classList.remove("hidden");
-          if (drivePreviewNote) drivePreviewNote.classList.remove("hidden");
-          drivePreviewActive = true;
-          isPlaying = false;
-          updatePlayUi();
-        } else {
-          handleAudioPlaybackError(new Error("Video source could not be loaded."));
+        if (TRACKS[currentTrackIndex] === track) {
+          handleVideoPlaybackError(new Error("Playlist video could not be loaded."));
         }
       };
+      activeMediaElement = musicVideoPlayer;
       musicVideoPlayer.currentTime = 0;
-      musicVideoPlayer.play().catch(handleAudioPlaybackError);
+      requestAnimationFrame(() => {
+        if (TRACKS[currentTrackIndex] !== track) return;
+        musicVideoPlayer.play().catch((error) => {
+          if (TRACKS[currentTrackIndex] === track) handleVideoPlaybackError(error);
+        });
+      });
       return;
-    }
-
-    if (driveIframe) {
-      driveIframe.src = "";
-    }
-    if (driveMusicFrame) {
-      driveMusicFrame.classList.add("hidden");
-    }
-    if (drivePreviewNote) {
-      drivePreviewNote.classList.add("hidden");
     }
 
     if (musicVideoPlayer) {
@@ -588,21 +573,21 @@ renderPlaylist();
       if (!visibleAudioMirror.src.endsWith(targetSrc)) {
         visibleAudioMirror.src = targetSrc;
       }
-      visibleAudioMirror.loop = track.id !== "hbd" && !custom;
+      visibleAudioMirror.loop = false;
       visibleAudioMirror.currentTime = 0;
+      activeMediaElement = visibleAudioMirror;
       visibleAudioMirror.play().catch(handleAudioPlaybackError);
     } else {
       hbdAudio.src = targetSrc;
-      hbdAudio.loop = track.id !== "hbd" && !custom;
+      hbdAudio.loop = false;
       hbdAudio.currentTime = 0;
+      activeMediaElement = hbdAudio;
       hbdAudio.play().catch(handleAudioPlaybackError);
     }
   }
 }
 
 function togglePlayPause() {
-  if (drivePreviewActive) return;
-
   isPlaying = !isPlaying;
   updatePlayUi();
   const track = TRACKS[currentTrackIndex];
@@ -612,7 +597,7 @@ function togglePlayPause() {
     if (romanticAudio) romanticAudio.pause();
     stopRomanticVideoMusic();
     if (custom && custom.isVideo && musicVideoPlayer) {
-      musicVideoPlayer.play().catch(handleAudioPlaybackError);
+      musicVideoPlayer.play().catch(handleVideoPlaybackError);
     } else if (visibleAudioMirror) {
       visibleAudioMirror.play().catch(handleAudioPlaybackError);
     } else {
@@ -1223,7 +1208,7 @@ btnOpen.addEventListener("click", () => {
   introScreen.classList.add("hidden");
   mainContent.classList.remove("hidden");
   launchConfetti();
-  selectTrack(0, true); // Memutar audio Drive, lalu otomatis ke blue - yung kai
+  selectTrack(0, true); // Memutar ulang tahun lalu melanjutkan playlist saat selesai
 });
 
 btnPlayPause.addEventListener("click", togglePlayPause);
