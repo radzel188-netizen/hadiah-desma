@@ -150,8 +150,8 @@ const ROMANTIC_MESSAGES = [
 ];
 
 const AUDIO_MEDIA = {
-  hbd: "https://drive.google.com/uc?export=download&id=1oMf88ahwqfNeU_jmyUTw_X5NZNRv_nxp",
-  romantic: "https://drive.google.com/uc?export=download&id=1Z7DVGMatxWhyWViUX1tA_qC55tbmqWZ8"
+  hbd: "assets/hbd.wav",
+  romantic: "assets/romantic.wav"
 };
 
 const MEDIA_ITEMS = [
@@ -162,11 +162,11 @@ const MEDIA_ITEMS = [
   { type: "photo", driveId: "1_z8Kxv35TaeJ8zxxsjKK904BqQsvUe46", src: "https://drive.google.com/thumbnail?id=1_z8Kxv35TaeJ8zxxsjKK904BqQsvUe46&sz=w1600" },
   { type: "photo", driveId: "1-nYOkU7YqK2cm8PWgfLWQtvpM_Tw7zoA", src: "https://drive.google.com/thumbnail?id=1-nYOkU7YqK2cm8PWgfLWQtvpM_Tw7zoA&sz=w1600" },
   { type: "photo", driveId: "1bBwem7D8tlp5857MaEGjYsaFvlN_QWWb", src: "https://drive.google.com/thumbnail?id=1bBwem7D8tlp5857MaEGjYsaFvlN_QWWb&sz=w1600" },
-  { type: "video", driveId: "11fVKktxTG-29dI1MYp2KRpxqPcQoJWt8", src: "https://drive.google.com/uc?export=download&id=11fVKktxTG-29dI1MYp2KRpxqPcQoJWt8", caption: "Video momen indah abangg & adeek emaa 🎬" },
-  { type: "video", driveId: "1hZE5x4txT4ZHyFBCLfCyiio1Pp1t90op", src: "https://drive.google.com/uc?export=download&id=1hZE5x4txT4ZHyFBCLfCyiio1Pp1t90op", caption: "Momen gemas bersama sayangg 💫" },
+  { type: "video", driveId: "11fVKktxTG-29dI1MYp2KRpxqPcQoJWt8", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.46.54.mp4", src: "https://drive.google.com/uc?export=download&id=11fVKktxTG-29dI1MYp2KRpxqPcQoJWt8", caption: "Video momen indah abangg & adeek emaa 🎬" },
+  { type: "video", driveId: "1hZE5x4txT4ZHyFBCLfCyiio1Pp1t90op", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.46.55.mp4", src: "https://drive.google.com/uc?export=download&id=1hZE5x4txT4ZHyFBCLfCyiio1Pp1t90op", caption: "Momen gemas bersama sayangg 💫" },
   { type: "photo", driveId: "1vY4TmClmd-33WCfE4OvwoinumPD9-EUk", src: "https://drive.google.com/thumbnail?id=1vY4TmClmd-33WCfE4OvwoinumPD9-EUk&sz=w1600" },
-  { type: "video", driveId: "1-rgQtNrxiVlaprhtwBapZ_aZhYfmVZGC", src: "https://drive.google.com/uc?export=download&id=1-rgQtNrxiVlaprhtwBapZ_aZhYfmVZGC", caption: "Cerita manis yang abangg simpan 🎥" },
-  { type: "video", driveId: "1WdXAQHeQyZiwyyEaGzonqD0qTNFCLN49", src: "https://drive.google.com/uc?export=download&id=1WdXAQHeQyZiwyyEaGzonqD0qTNFCLN49", caption: "Kenangan spesial untuk adeek emaa ✨" },
+  { type: "video", driveId: "1-rgQtNrxiVlaprhtwBapZ_aZhYfmVZGC", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.46.57.mp4", src: "https://drive.google.com/uc?export=download&id=1-rgQtNrxiVlaprhtwBapZ_aZhYfmVZGC", caption: "Cerita manis yang abangg simpan 🎥" },
+  { type: "video", driveId: "1WdXAQHeQyZiwyyEaGzonqD0qTNFCLN49", localSrc: "momen/WhatsApp Video 2026-12-23 at 10.47.00.mp4", src: "https://drive.google.com/uc?export=download&id=1WdXAQHeQyZiwyyEaGzonqD0qTNFCLN49", caption: "Kenangan spesial untuk adeek emaa ✨" },
   { type: "photo", driveId: "1-PL_E-gxsXGlyjutnq4y4kRTF-A-mcbj", src: "https://drive.google.com/thumbnail?id=1-PL_E-gxsXGlyjutnq4y4kRTF-A-mcbj&sz=w1600" },
   { type: "photo", driveId: "1KKk-SYMkbq5ySm0J0szq-IMGcCPy47aI", src: "https://drive.google.com/thumbnail?id=1KKk-SYMkbq5ySm0J0szq-IMGcCPy47aI&sz=w1600" },
   { type: "photo", driveId: "1YHTMqGFc6KfiJ0VuPG3F_s9BAq4k9EEf", src: "https://drive.google.com/thumbnail?id=1YHTMqGFc6KfiJ0VuPG3F_s9BAq4k9EEf&sz=w1600" },
@@ -217,32 +217,32 @@ const nativeAudioBar = document.getElementById("native-audio-bar");
 const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
   "blue": {
-    url: "https://drive.google.com/uc?export=download&id=1C2AGQN_zd-Jf8qf-Z8U5qd0ey9bsiyI-",
+    url: encodeURI("musik/yung kai - blue (official music video) (1).mp4"),
     previewUrl: "https://drive.google.com/file/d/1C2AGQN_zd-Jf8qf-Z8U5qd0ey9bsiyI-/preview",
     isVideo: true
   },
   "anti-hero": {
-    url: "https://drive.google.com/uc?export=download&id=18i0Gl828qnGjuS7oP4EGQv5tzmkIgW7b",
+    url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4"),
     previewUrl: "https://drive.google.com/file/d/18i0Gl828qnGjuS7oP4EGQv5tzmkIgW7b/preview",
     isVideo: true
   },
   "dimas-m": {
-    url: "https://drive.google.com/uc?export=download&id=1AArQVgvbDWdiu9A_hLknKzwi9_qsXSaU",
+    url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4"),
     previewUrl: "https://drive.google.com/file/d/1AArQVgvbDWdiu9A_hLknKzwi9_qsXSaU/preview",
     isVideo: true
   },
   "aku-milikmu": {
-    url: "https://drive.google.com/uc?export=download&id=1W1mQxG8qhn6_WGxliRQMx2BgJ8_8zrKp",
+    url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4"),
     previewUrl: "https://drive.google.com/file/d/1W1mQxG8qhn6_WGxliRQMx2BgJ8_8zrKp/preview",
     isVideo: true
   },
   "bersamamu": {
-    url: "https://drive.google.com/uc?export=download&id=1dFNLYAczyG5FFj1tn_htyaU0cvZK5uij",
+    url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4"),
     previewUrl: "https://drive.google.com/file/d/1dFNLYAczyG5FFj1tn_htyaU0cvZK5uij/preview",
     isVideo: true
   },
   "vierra": {
-    url: "https://drive.google.com/uc?export=download&id=1cZZ6ljfQsi1B32ggagv05_9bjpvHUkf4",
+    url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4"),
     previewUrl: "https://drive.google.com/file/d/1cZZ6ljfQsi1B32ggagv05_9bjpvHUkf4/preview",
     isVideo: true
   }
@@ -752,7 +752,7 @@ function renderGallery() {
   let photoMsgIdx = 0;
 
   items.forEach((item, idx) => {
-    const src = item.src;
+    const src = item.localSrc ? encodeURI(item.localSrc) : item.src;
 
     if (item.type === "video") {
       const card = document.createElement("div");
@@ -809,7 +809,7 @@ function openLightbox(idx) {
   const items = getFilteredMedia();
   lightboxIndex = (idx + items.length) % items.length;
   const item = items[lightboxIndex];
-  const src = item.src;
+  const src = item.localSrc ? encodeURI(item.localSrc) : item.src;
 
   if (item.type === "video") {
     lbContent.innerHTML = `<video src="${src}" controls muted autoplay playsinline></video>`;
