@@ -219,32 +219,32 @@ const nativeAudioBar = document.getElementById("native-audio-bar");
 const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
   "blue": {
-    url: encodeURI("musik/yung kai - blue (official music video) (1).mp4") + "?v=playlist-video-assets-2",
+    url: encodeURI("musik/yung kai - blue (official music video) (1).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/blue.mp3",
     isVideo: true
   },
   "anti-hero": {
-    url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4") + "?v=playlist-video-assets-2",
+    url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/anti-hero.mp3",
     isVideo: true
   },
   "dimas-m": {
-    url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4") + "?v=playlist-video-assets-2",
+    url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/dimas-m.mp3",
     isVideo: true
   },
   "aku-milikmu": {
-    url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4") + "?v=playlist-video-assets-2",
+    url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/aku-milikmu.mp3",
     isVideo: true
   },
   "bersamamu": {
-    url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4") + "?v=playlist-video-assets-2",
+    url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/bersamamu.mp3",
     isVideo: true
   },
   "vierra": {
-    url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4") + "?v=playlist-video-assets-2",
+    url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4") + "?v=playlist-video-assets-3",
     audioUrl: "assets/music/vierra.mp3",
     isVideo: true
   }
