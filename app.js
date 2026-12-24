@@ -575,6 +575,7 @@ renderPlaylist();
       if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
       musicVideoPlayer.muted = hasSeparateAudio;
       musicVideoPlayer.controls = !hasSeparateAudio;
+      musicVideoPlayer.autoplay = true;
       musicVideoPlayer.poster = custom.posterUrl;
       musicVideoPlayer.classList.remove("hidden");
       if (musicVideoPlayer.src !== custom.url) {
@@ -592,24 +593,23 @@ renderPlaylist();
         }
       };
       musicVideoPlayer.currentTime = 0;
+      const videoPlayRequest = musicVideoPlayer.play();
       if (hasSeparateAudio) {
         visibleAudioMirror.src = separateAudioUrl;
         visibleAudioMirror.loop = false;
         visibleAudioMirror.currentTime = 0;
         visibleAudioMirror.play().catch(handleAudioPlaybackError);
       }
-      requestAnimationFrame(() => {
+      videoPlayRequest.catch((error) => {
         if (TRACKS[currentTrackIndex] !== track) return;
-        musicVideoPlayer.play().catch((error) => {
-          if (TRACKS[currentTrackIndex] !== track) return;
-          if (hasSeparateAudio) {
-            videoPlaybackNote.textContent = "Musik tetap diputar; videonya belum bisa dimulai.";
-            videoPlaybackNote.classList.remove("hidden");
-            console.warn("Playlist video playback failed while audio continues.", error);
-          } else {
-            handleVideoPlaybackError(error);
-          }
-        });
+        if (hasSeparateAudio) {
+          musicVideoPlayer.controls = true;
+          videoPlaybackNote.textContent = "Tekan putar pada video jika browser memblokir pemutaran otomatis.";
+          videoPlaybackNote.classList.remove("hidden");
+          console.warn("Playlist video autoplay was blocked; manual playback is available.", error);
+        } else {
+          handleVideoPlaybackError(error);
+        }
       });
       return;
     }
@@ -619,6 +619,7 @@ renderPlaylist();
       musicVideoPlayer.classList.add("hidden");
       musicVideoPlayer.muted = false;
       musicVideoPlayer.controls = true;
+      musicVideoPlayer.autoplay = false;
     }
     if (nativeAudioBar) nativeAudioBar.classList.remove("hidden");
 
@@ -655,21 +656,20 @@ function togglePlayPause() {
     if (romanticAudio) romanticAudio.pause();
     stopRomanticVideoMusic();
     if (custom && custom.isVideo && musicVideoPlayer) {
+      const videoPlayRequest = musicVideoPlayer.play();
       if (custom.audioUrl && visibleAudioMirror) {
         visibleAudioMirror.play().catch(handleAudioPlaybackError);
       }
-      requestAnimationFrame(() => {
+      videoPlayRequest.catch((error) => {
         if (TRACKS[currentTrackIndex] !== track || !isPlaying) return;
-        musicVideoPlayer.play().catch((error) => {
-          if (TRACKS[currentTrackIndex] !== track) return;
-          if (custom.audioUrl && visibleAudioMirror) {
-            videoPlaybackNote.textContent = "Musik tetap diputar; videonya belum bisa dimulai.";
-            videoPlaybackNote.classList.remove("hidden");
-            console.warn("Playlist video playback failed while audio continues.", error);
-          } else {
-            handleVideoPlaybackError(error);
-          }
-        });
+        if (custom.audioUrl && visibleAudioMirror) {
+          musicVideoPlayer.controls = true;
+          videoPlaybackNote.textContent = "Tekan putar pada video jika browser memblokir pemutaran otomatis.";
+          videoPlaybackNote.classList.remove("hidden");
+          console.warn("Playlist video autoplay was blocked; manual playback is available.", error);
+        } else {
+          handleVideoPlaybackError(error);
+        }
       });
     } else if (visibleAudioMirror) {
       visibleAudioMirror.play().catch(handleAudioPlaybackError);
