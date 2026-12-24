@@ -220,37 +220,31 @@ const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
   "blue": {
     url: encodeURI("musik/yung kai - blue (official music video) (1).mp4") + "?v=playlist-video-assets-3",
-    audioUrl: "assets/music/blue.mp3",
     posterUrl: "assets/video-posters/blue.jpg",
     isVideo: true
   },
   "anti-hero": {
     url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
-    audioUrl: "assets/music/anti-hero.mp3",
     posterUrl: "assets/video-posters/anti-hero.jpg",
     isVideo: true
   },
   "dimas-m": {
     url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4") + "?v=playlist-video-assets-3",
-    audioUrl: "assets/music/dimas-m.mp3",
     posterUrl: "assets/video-posters/dimas-m.jpg",
     isVideo: true
   },
   "aku-milikmu": {
     url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4") + "?v=playlist-video-assets-3",
-    audioUrl: "assets/music/aku-milikmu.mp3",
     posterUrl: "assets/video-posters/aku-milikmu.jpg",
     isVideo: true
   },
   "bersamamu": {
     url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4") + "?v=playlist-video-assets-3",
-    audioUrl: "assets/music/bersamamu.mp3",
     posterUrl: "assets/video-posters/bersamamu.jpg",
     isVideo: true
   },
   "vierra": {
     url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4") + "?v=playlist-video-assets-3",
-    audioUrl: "assets/music/vierra.mp3",
     posterUrl: "assets/video-posters/vierra.jpg",
     isVideo: true
   }
@@ -438,6 +432,26 @@ function handleVideoPlaybackError(error) {
   console.error("Video playback failed:", error);
 }
 
+// Preload next track video in background so switching / auto-next plays immediately without loading
+const preloadVideoEl = document.createElement("video");
+preloadVideoEl.preload = "auto";
+preloadVideoEl.muted = true;
+preloadVideoEl.playsInline = true;
+preloadVideoEl.style.display = "none";
+document.body.appendChild(preloadVideoEl);
+
+function preloadTrackMedia(index) {
+  const nextIdx = (index + TRACKS.length) % TRACKS.length;
+  const nextTrackObj = TRACKS[nextIdx];
+  const nextCustom = nextTrackObj && CUSTOM_TRACK_MEDIA[nextTrackObj.id];
+  if (nextCustom && nextCustom.isVideo && nextCustom.url) {
+    if (preloadVideoEl.src !== new URL(nextCustom.url, window.location.href).href) {
+      preloadVideoEl.src = nextCustom.url;
+      preloadVideoEl.load();
+    }
+  }
+}
+
 function selectTrack(index, autoPlay = true) {
   currentTrackIndex = (index + TRACKS.length) % TRACKS.length;
   const track = TRACKS[currentTrackIndex];
@@ -454,107 +468,11 @@ function selectTrack(index, autoPlay = true) {
   trackNote.textContent = track.note;
   btnYtLink.href = track.ytUrl;
 
-  // Arrow buttons & counter for Momen full-width slider
-const momenViewport = document.getElementById("momen-viewport");
-const momenPrevBtn = document.getElementById("momen-prev");
-const momenNextBtn = document.getElementById("momen-next");
-const momenCounterEl = document.getElementById("momen-counter");
-
-function updateMomenCounter() {
-  if (!momenViewport || !momenCounterEl) return;
-  const w = momenViewport.clientWidth || 1;
-  const total = Math.max(1, getFilteredMedia().length);
-  const current = Math.min(total, Math.max(1, Math.round(momenViewport.scrollLeft / w) + 1));
-  momenCounterEl.textContent = `${current} / ${total}`;
-}
-
-let momenDidDrag = false;
-
-if (momenViewport) {
-  let isDragging = false;
-  let startX = 0;
-  let startScrollLeft = 0;
-  let startIdx = 0;
-
-  momenViewport.addEventListener("mousedown", (e) => {
-    if (e.target.closest("video")) return;
-    isDragging = true;
-    momenDidDrag = false;
-    startX = e.pageX;
-    startScrollLeft = momenViewport.scrollLeft;
-    startIdx = getCurrentMomenIdx();
-    momenViewport.classList.add("is-dragging");
-  });
-
-  window.addEventListener("mousemove", (e) => {
-    if (!isDragging) return;
-    const dx = e.pageX - startX;
-    if (Math.abs(dx) > 8) momenDidDrag = true;
-    momenViewport.scrollLeft = startScrollLeft - dx;
-  });
-
-  window.addEventListener("mouseup", (e) => {
-    if (!isDragging) return;
-    isDragging = false;
-    momenViewport.classList.remove("is-dragging");
-    const dx = e.pageX - startX;
-    if (dx < -45) {
-      goToMomenIndex(startIdx + 1);
-    } else if (dx > 45) {
-      goToMomenIndex(startIdx - 1);
-    } else {
-      goToMomenIndex(startIdx);
-    }
-    setTimeout(() => { momenDidDrag = false; }, 60);
-  });
-
-  momenViewport.addEventListener("scroll", updateMomenCounter);
-}
-
-function getCurrentMomenIdx() {
-  if (!momenViewport) return 0;
-  const w = momenViewport.clientWidth || 1;
-  return Math.round(momenViewport.scrollLeft / w);
-}
-
-function goToMomenIndex(idx) {
-  if (!momenViewport) return;
-  const total = Math.max(1, getFilteredMedia().length);
-  const clamped = Math.max(0, Math.min(total - 1, idx));
-  momenViewport.scrollTo({ left: clamped * momenViewport.clientWidth, behavior: "smooth" });
-  if (momenCounterEl) momenCounterEl.textContent = `${clamped + 1} / ${total}`;
-}
-
-if (momenPrevBtn && momenViewport) {
-  momenPrevBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    goToMomenIndex(getCurrentMomenIdx() - 1);
-  });
-}
-
-if (momenNextBtn && momenViewport) {
-  momenNextBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    goToMomenIndex(getCurrentMomenIdx() + 1);
-  });
-}
-
-// Clickable Capybaras & Zoro side companions
-const charToast = document.getElementById("char-toast");
-let charToastTimer = null;
-document.querySelectorAll(".clickable-char").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const msg = btn.dataset.charMsg;
-    if (!msg || !charToast) return;
-    charToast.textContent = msg;
-    charToast.classList.remove("hidden");
-    if (charToastTimer) clearTimeout(charToastTimer);
-    charToastTimer = setTimeout(() => charToast.classList.add("hidden"), 3800);
-  });
-});
-
-renderPlaylist();
+  renderPlaylist();
   updateUploadRowVisibility();
+
+  // Preload the next track in the background
+  preloadTrackMedia(currentTrackIndex + 1);
 
   if (autoPlay) {
     isPlaying = true;
@@ -568,48 +486,48 @@ renderPlaylist();
     const custom = CUSTOM_TRACK_MEDIA[track.id];
     if (videoPlaybackNote) videoPlaybackNote.classList.add("hidden");
     if (custom && custom.isVideo && musicVideoPlayer) {
-      const separateAudioUrl = custom.audioUrl;
-      const hasSeparateAudio = Boolean(separateAudioUrl && visibleAudioMirror);
       if (visibleAudioMirror) visibleAudioMirror.pause();
-      activeMediaElement = hasSeparateAudio ? visibleAudioMirror : musicVideoPlayer;
+      if (hbdAudio) hbdAudio.pause();
+      activeMediaElement = musicVideoPlayer;
       if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
-      musicVideoPlayer.muted = hasSeparateAudio;
-      musicVideoPlayer.controls = !hasSeparateAudio;
+
+      // Video & musik diputar dari satu sumber <video> yang sama agar 100% sinkron dan tanpa suara terpisah
+      musicVideoPlayer.muted = false;
+      musicVideoPlayer.volume = 1;
+      musicVideoPlayer.controls = true;
       musicVideoPlayer.autoplay = true;
-      musicVideoPlayer.poster = custom.posterUrl;
+      musicVideoPlayer.preload = "auto";
+      musicVideoPlayer.poster = custom.posterUrl || "";
       musicVideoPlayer.classList.remove("hidden");
-      if (musicVideoPlayer.src !== custom.url) {
+
+      const targetUrl = new URL(custom.url, window.location.href).href;
+      if (musicVideoPlayer.src !== targetUrl) {
         musicVideoPlayer.src = custom.url;
+        musicVideoPlayer.load();
       }
+
       musicVideoPlayer.onerror = () => {
         if (TRACKS[currentTrackIndex] === track) {
-          if (hasSeparateAudio) {
-            videoPlaybackNote.textContent = "Video gagal dimuat; musik tetap diputar.";
-            videoPlaybackNote.classList.remove("hidden");
-            console.error("Playlist video could not be loaded.");
-          } else {
-            handleVideoPlaybackError(new Error("Playlist video could not be loaded."));
-          }
+          handleVideoPlaybackError(new Error("Playlist video could not be loaded."));
         }
       };
-      musicVideoPlayer.currentTime = 0;
-      const videoPlayRequest = musicVideoPlayer.play();
-      if (hasSeparateAudio) {
-        visibleAudioMirror.src = separateAudioUrl;
-        visibleAudioMirror.loop = false;
-        visibleAudioMirror.currentTime = 0;
-        visibleAudioMirror.play().catch(handleAudioPlaybackError);
+
+      const startVideoAndAudioTogether = () => {
+        if (TRACKS[currentTrackIndex] !== track || !isPlaying) return;
+        musicVideoPlayer.currentTime = 0;
+        musicVideoPlayer.play().catch((error) => {
+          if (TRACKS[currentTrackIndex] === track) {
+            handleVideoPlaybackError(error);
+          }
+        });
+      };
+
+      if (musicVideoPlayer.readyState >= 3) {
+        startVideoAndAudioTogether();
+      } else {
+        musicVideoPlayer.addEventListener("canplay", startVideoAndAudioTogether, { once: true });
+        musicVideoPlayer.play().catch(() => {});
       }
-      videoPlayRequest.catch((error) => {
-        if (TRACKS[currentTrackIndex] !== track) return;
-        if (hasSeparateAudio) {
-          videoPlaybackNote.textContent = "Video belum mulai otomatis; gunakan tombol putar utama.";
-          videoPlaybackNote.classList.remove("hidden");
-          console.warn("Playlist video autoplay was blocked; the main player can retry.", error);
-        } else {
-          handleVideoPlaybackError(error);
-        }
-      });
       return;
     }
 
@@ -655,17 +573,9 @@ function togglePlayPause() {
     if (romanticAudio) romanticAudio.pause();
     stopRomanticVideoMusic();
     if (custom && custom.isVideo && musicVideoPlayer) {
-      const videoPlayRequest = musicVideoPlayer.play();
-      if (custom.audioUrl && visibleAudioMirror) {
-        visibleAudioMirror.play().catch(handleAudioPlaybackError);
-      }
-      videoPlayRequest.catch((error) => {
-        if (TRACKS[currentTrackIndex] !== track || !isPlaying) return;
-        if (custom.audioUrl && visibleAudioMirror) {
-          videoPlaybackNote.textContent = "Video belum mulai otomatis; gunakan tombol putar utama.";
-          videoPlaybackNote.classList.remove("hidden");
-          console.warn("Playlist video autoplay was blocked; the main player can retry.", error);
-        } else {
+      musicVideoPlayer.muted = false;
+      musicVideoPlayer.play().catch((error) => {
+        if (TRACKS[currentTrackIndex] === track && isPlaying) {
           handleVideoPlaybackError(error);
         }
       });
