@@ -294,6 +294,9 @@ function advanceAfterTrackEnds(event) {
     media.addEventListener("ended", advanceAfterTrackEnds);
     media.addEventListener("play", syncActiveMediaState);
     media.addEventListener("pause", syncActiveMediaState);
+    if (media === musicVideoPlayer) {
+      media.addEventListener("playing", () => videoPlaybackNote.classList.add("hidden"));
+    }
   }
 });
 
@@ -573,7 +576,7 @@ renderPlaylist();
       }
 
       musicVideoPlayer.muted = Boolean(separateAudioUrl);
-      musicVideoPlayer.controls = !separateAudioUrl;
+      musicVideoPlayer.controls = true;
       musicVideoPlayer.classList.remove("hidden");
       if (musicVideoPlayer.src !== custom.url) {
         musicVideoPlayer.src = custom.url;
@@ -581,8 +584,7 @@ renderPlaylist();
       musicVideoPlayer.onerror = () => {
         if (TRACKS[currentTrackIndex] === track) {
           if (separateAudioUrl) {
-            musicVideoPlayer.classList.add("hidden");
-            videoPlaybackNote.textContent = "Videonya tidak tersedia; audionya tetap diputar.";
+            videoPlaybackNote.textContent = "Video musik gagal dimuat. Coba pilih lagu lagi.";
             videoPlaybackNote.classList.remove("hidden");
             console.error("Playlist video could not be loaded.");
           } else {
@@ -599,10 +601,9 @@ renderPlaylist();
         musicVideoPlayer.play().catch((error) => {
           if (TRACKS[currentTrackIndex] !== track) return;
           if (separateAudioUrl) {
-            musicVideoPlayer.classList.add("hidden");
-            videoPlaybackNote.textContent = "Videonya tidak tersedia; audionya tetap diputar.";
+            videoPlaybackNote.textContent = "Tekan tombol putar di video jika belum bergerak. Musik tetap diputar.";
             videoPlaybackNote.classList.remove("hidden");
-            console.warn("Playlist video preview failed; audio continues.", error);
+            console.warn("Playlist video autoplay failed; manual playback is available.", error);
           } else {
             handleVideoPlaybackError(error);
           }
