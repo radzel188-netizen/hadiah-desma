@@ -220,32 +220,26 @@ const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
   "blue": {
     url: encodeURI("musik/yung kai - blue (official music video) (1).mp4") + "?v=playlist-video-assets-2",
-    audioUrl: "assets/music/blue.mp3",
     isVideo: true
   },
   "anti-hero": {
     url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4") + "?v=playlist-video-assets-2",
-    audioUrl: "assets/music/anti-hero.mp3",
     isVideo: true
   },
   "dimas-m": {
     url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4") + "?v=playlist-video-assets-2",
-    audioUrl: "assets/music/dimas-m.mp3",
     isVideo: true
   },
   "aku-milikmu": {
     url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4") + "?v=playlist-video-assets-2",
-    audioUrl: "assets/music/aku-milikmu.mp3",
     isVideo: true
   },
   "bersamamu": {
     url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4") + "?v=playlist-video-assets-2",
-    audioUrl: "assets/music/bersamamu.mp3",
     isVideo: true
   },
   "vierra": {
     url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4") + "?v=playlist-video-assets-2",
-    audioUrl: "assets/music/vierra.mp3",
     isVideo: true
   }
 };
@@ -562,20 +556,10 @@ renderPlaylist();
     const custom = CUSTOM_TRACK_MEDIA[track.id];
     if (videoPlaybackNote) videoPlaybackNote.classList.add("hidden");
     if (custom && custom.isVideo && musicVideoPlayer) {
-      const separateAudioUrl = custom.audioUrl;
-      if (visibleAudioMirror && separateAudioUrl) {
-        visibleAudioMirror.src = separateAudioUrl;
-        visibleAudioMirror.loop = false;
-        visibleAudioMirror.currentTime = 0;
-        activeMediaElement = visibleAudioMirror;
-        if (nativeAudioBar) nativeAudioBar.classList.remove("hidden");
-      } else {
-        if (visibleAudioMirror) visibleAudioMirror.pause();
-        activeMediaElement = musicVideoPlayer;
-        if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
-      }
-
-      musicVideoPlayer.muted = Boolean(separateAudioUrl);
+      if (visibleAudioMirror) visibleAudioMirror.pause();
+      activeMediaElement = musicVideoPlayer;
+      if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
+      musicVideoPlayer.muted = false;
       musicVideoPlayer.controls = true;
       musicVideoPlayer.classList.remove("hidden");
       if (musicVideoPlayer.src !== custom.url) {
@@ -583,30 +567,15 @@ renderPlaylist();
       }
       musicVideoPlayer.onerror = () => {
         if (TRACKS[currentTrackIndex] === track) {
-          if (separateAudioUrl) {
-            videoPlaybackNote.textContent = "Video musik gagal dimuat. Coba pilih lagu lagi.";
-            videoPlaybackNote.classList.remove("hidden");
-            console.error("Playlist video could not be loaded.");
-          } else {
-            handleVideoPlaybackError(new Error("Playlist video could not be loaded."));
-          }
+          handleVideoPlaybackError(new Error("Playlist video could not be loaded."));
         }
       };
       musicVideoPlayer.currentTime = 0;
-      if (visibleAudioMirror && separateAudioUrl) {
-        visibleAudioMirror.play().catch(handleAudioPlaybackError);
-      }
       requestAnimationFrame(() => {
         if (TRACKS[currentTrackIndex] !== track) return;
         musicVideoPlayer.play().catch((error) => {
           if (TRACKS[currentTrackIndex] !== track) return;
-          if (separateAudioUrl) {
-            videoPlaybackNote.textContent = "Tekan tombol putar di video jika belum bergerak. Musik tetap diputar.";
-            videoPlaybackNote.classList.remove("hidden");
-            console.warn("Playlist video autoplay failed; manual playback is available.", error);
-          } else {
-            handleVideoPlaybackError(error);
-          }
+          handleVideoPlaybackError(error);
         });
       });
       return;
@@ -653,21 +622,11 @@ function togglePlayPause() {
     if (romanticAudio) romanticAudio.pause();
     stopRomanticVideoMusic();
     if (custom && custom.isVideo && musicVideoPlayer) {
-      if (custom.audioUrl && visibleAudioMirror) {
-        visibleAudioMirror.play().catch(handleAudioPlaybackError);
-      }
       requestAnimationFrame(() => {
         if (TRACKS[currentTrackIndex] !== track || !isPlaying) return;
         musicVideoPlayer.play().catch((error) => {
           if (TRACKS[currentTrackIndex] !== track) return;
-          if (custom.audioUrl) {
-            musicVideoPlayer.classList.add("hidden");
-            videoPlaybackNote.textContent = "Videonya tidak tersedia; audionya tetap diputar.";
-            videoPlaybackNote.classList.remove("hidden");
-            console.warn("Playlist video preview failed; audio continues.", error);
-          } else {
-            handleVideoPlaybackError(error);
-          }
+          handleVideoPlaybackError(error);
         });
       });
     } else if (visibleAudioMirror) {
