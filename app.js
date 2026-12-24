@@ -220,26 +220,32 @@ const playlistList = document.getElementById("playlist-list");
 const CUSTOM_TRACK_MEDIA = {
   "blue": {
     url: encodeURI("musik/yung kai - blue (official music video) (1).mp4") + "?v=playlist-video-assets-2",
+    audioUrl: "assets/music/blue.mp3",
     isVideo: true
   },
   "anti-hero": {
     url: encodeURI("musik/Mighfar Suganda - Anti ∞ Hero (Official Lyric Video).mp4") + "?v=playlist-video-assets-2",
+    audioUrl: "assets/music/anti-hero.mp3",
     isVideo: true
   },
   "dimas-m": {
     url: encodeURI("musik/Sekarang Hingga Nanti Kita Tua - Dimas M.mp4") + "?v=playlist-video-assets-2",
+    audioUrl: "assets/music/dimas-m.mp3",
     isVideo: true
   },
   "aku-milikmu": {
     url: encodeURI("musik/Aku Milikmu - Dewa 19 (Lyrics Video).mp4") + "?v=playlist-video-assets-2",
+    audioUrl: "assets/music/aku-milikmu.mp3",
     isVideo: true
   },
   "bersamamu": {
     url: encodeURI("musik/Jaz - Bersamamu (Official Lyric Video).mp4") + "?v=playlist-video-assets-2",
+    audioUrl: "assets/music/bersamamu.mp3",
     isVideo: true
   },
   "vierra": {
     url: encodeURI("musik/Vierra - Semua Tentangmu (Remastered Audio).mp4") + "?v=playlist-video-assets-2",
+    audioUrl: "assets/music/vierra.mp3",
     isVideo: true
   }
 };
@@ -556,26 +562,46 @@ renderPlaylist();
     const custom = CUSTOM_TRACK_MEDIA[track.id];
     if (videoPlaybackNote) videoPlaybackNote.classList.add("hidden");
     if (custom && custom.isVideo && musicVideoPlayer) {
+      const separateAudioUrl = custom.audioUrl;
+      const hasSeparateAudio = Boolean(separateAudioUrl && visibleAudioMirror);
       if (visibleAudioMirror) visibleAudioMirror.pause();
-      activeMediaElement = musicVideoPlayer;
+      activeMediaElement = hasSeparateAudio ? visibleAudioMirror : musicVideoPlayer;
       if (nativeAudioBar) nativeAudioBar.classList.add("hidden");
-      musicVideoPlayer.muted = false;
-      musicVideoPlayer.controls = true;
+      musicVideoPlayer.muted = hasSeparateAudio;
+      musicVideoPlayer.controls = !hasSeparateAudio;
       musicVideoPlayer.classList.remove("hidden");
       if (musicVideoPlayer.src !== custom.url) {
         musicVideoPlayer.src = custom.url;
       }
       musicVideoPlayer.onerror = () => {
         if (TRACKS[currentTrackIndex] === track) {
-          handleVideoPlaybackError(new Error("Playlist video could not be loaded."));
+          if (hasSeparateAudio) {
+            videoPlaybackNote.textContent = "Video gagal dimuat; musik tetap diputar.";
+            videoPlaybackNote.classList.remove("hidden");
+            console.error("Playlist video could not be loaded.");
+          } else {
+            handleVideoPlaybackError(new Error("Playlist video could not be loaded."));
+          }
         }
       };
       musicVideoPlayer.currentTime = 0;
+      if (hasSeparateAudio) {
+        visibleAudioMirror.src = separateAudioUrl;
+        visibleAudioMirror.loop = false;
+        visibleAudioMirror.currentTime = 0;
+        visibleAudioMirror.play().catch(handleAudioPlaybackError);
+      }
       requestAnimationFrame(() => {
         if (TRACKS[currentTrackIndex] !== track) return;
         musicVideoPlayer.play().catch((error) => {
           if (TRACKS[currentTrackIndex] !== track) return;
-          handleVideoPlaybackError(error);
+          if (hasSeparateAudio) {
+            videoPlaybackNote.textContent = "Musik tetap diputar; videonya belum bisa dimulai.";
+            videoPlaybackNote.classList.remove("hidden");
+            console.warn("Playlist video playback failed while audio continues.", error);
+          } else {
+            handleVideoPlaybackError(error);
+          }
         });
       });
       return;
@@ -622,11 +648,20 @@ function togglePlayPause() {
     if (romanticAudio) romanticAudio.pause();
     stopRomanticVideoMusic();
     if (custom && custom.isVideo && musicVideoPlayer) {
+      if (custom.audioUrl && visibleAudioMirror) {
+        visibleAudioMirror.play().catch(handleAudioPlaybackError);
+      }
       requestAnimationFrame(() => {
         if (TRACKS[currentTrackIndex] !== track || !isPlaying) return;
         musicVideoPlayer.play().catch((error) => {
           if (TRACKS[currentTrackIndex] !== track) return;
-          handleVideoPlaybackError(error);
+          if (custom.audioUrl && visibleAudioMirror) {
+            videoPlaybackNote.textContent = "Musik tetap diputar; videonya belum bisa dimulai.";
+            videoPlaybackNote.classList.remove("hidden");
+            console.warn("Playlist video playback failed while audio continues.", error);
+          } else {
+            handleVideoPlaybackError(error);
+          }
         });
       });
     } else if (visibleAudioMirror) {
